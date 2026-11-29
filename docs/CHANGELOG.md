@@ -4,6 +4,29 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.97] — 2026-11-29
+
+### Fixed — search folds ħ and ignores apostrophes (#88)
+
+- **Wrong belief (1.9.94): the letters a search term could hold that the
+  catalogue spells otherwise were all in the fold.** Two were not: ħ, so
+  `Xaghra` missed `Xagħra`, and the typographic apostrophe, so `Monteforte
+  d'Alpone` typed on a keyboard missed `Monteforte d’Alpone`. **New belief:**
+  ħ folds to h, and ' ’ ‘ are dropped as spaces and hyphens already are, so
+  `dAlpone` finds it too.
+- **Cost of dropping rather than mapping:** a term that is only apostrophes
+  folds to nothing and matches every race, as `-` alone already did.
+- **What the fold still leaves alone:** every non-ASCII letter in the five
+  searched columns was checked against it; only Cyrillic and Greek remain,
+  out of scope (aliases, not folds).
+- **Verified:** locally, read-only (`dev.sh`, this worktree on `:8000`). Old
+  against new filter over the whole view, distinct events, for the #18 and
+  #72 terms plus the new ones: no result lost; `Xaghra` gains 1 event,
+  `Monteforte d'Alpone` 2, both equal to the accented spelling. On `/`,
+  signed out and signed in (minted cookie, render not sign-in), each pair
+  lists the same events in both tiers and the box keeps the term as typed.
+  **Not verified:** production.
+
 ## [1.9.96] — 2026-11-25
 
 ### Added — the race list has a compact List view (#86)

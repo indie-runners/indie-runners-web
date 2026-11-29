@@ -1,11 +1,10 @@
-# TODO: #86 — the race list has no compact view
+# TODO: #88 — search misses ħ and the typographic apostrophe
 
 > The developer's per-ticket checklist, overwritten by the next ticket.
 
-_2026-11-25_
+_2026-11-29_
 
-- [x] `?view=list` flag in the route; toggle, hidden input, Clear filters
-- [x] Row partial on the crew agenda row; TBC rows never print the inherited date
-- [x] CHANGELOG, ARCHITECTURE, FILE_TREE
-- Measure: same events, order and counts in both views, filters on and off; repeated `format`; junk `view` equals `/`; 375px and 1280px; crew page unchanged.
-- Disproved nothing. Kept as is: typed but unapplied filters are lost on a view switch (ticket says active filters).
+- [x] Fold ħ to h; drop ' and ’ (and ‘) as spaces and hyphens are dropped
+- [x] CHANGELOG
+- Measure: Xaghra/Xagħra and both Monteforte spellings find the same races; old against new over the view for the #18/#72 terms, nothing lost; `/` both tiers.
+- Settled: only Cyrillic and Greek remain unfolded, already out of scope; no Drive-by.
