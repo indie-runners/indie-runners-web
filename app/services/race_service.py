@@ -16,20 +16,22 @@ logger = logging.getLogger(__name__)
 
 # Search fold (W-099): no unaccent/pg_trgm in the DB, so translate() it is.
 # A fixed list, lowercase only (lower() runs first): a letter not here is not folded.
-_ACCENTS_FROM = "àáâãåāăąçćčďđèéêëēėęěğìíîïīįıłñńňòóôõøōőŕřśšşťùúûūůűųýÿźżžșțţľĺģķļņð"
-_ACCENTS_TO = "aaaaaaaacccddeeeeeeeegiiiiiiilnnnooooooorrssstuuuuuuuyyzzzsttllgklnd"
+_ACCENTS_FROM = "àáâãåāăąçćčďđèéêëēėęěğìíîïīįıłñńňòóôõøōőŕřśšşťùúûūůűųýÿźżžșțţľĺģķļņðħ"
+_ACCENTS_TO = "aaaaaaaacccddeeeeeeeegiiiiiiilnnnooooooorrssstuuuuuuuyyzzzsttllgklndh"
 assert len(_ACCENTS_FROM) == len(_ACCENTS_TO)
 
 
 def _search_fold(expr, umlaut: bool):
-    """lower, ß→ss, æ/œ/þ→ae/oe/th, ä/ö/ü→ae/oe/ue (umlaut) or a/o/u, the accents listed above stripped, spaces and hyphens dropped."""
+    """lower, ß→ss, æ/œ/þ→ae/oe/th, ä/ö/ü→ae/oe/ue (umlaut) or a/o/u, the accents listed above stripped, spaces, hyphens and apostrophes dropped."""
     e = func.lower(expr)
     for ch, pair in (("ß", "ss"), ("æ", "ae"), ("œ", "oe"), ("þ", "th")):
         e = func.replace(e, ch, pair)
     for ch, base in (("ä", "a"), ("ö", "o"), ("ü", "u")):
         e = func.replace(e, ch, base + "e" if umlaut else base)
     e = func.translate(e, _ACCENTS_FROM, _ACCENTS_TO)
-    return func.replace(func.replace(e, " ", ""), "-", "")
+    for ch in (" ", "-", "'", "\u2019", "\u2018"):  # ’ and ‘: typed ' must match d’Alpone
+        e = func.replace(e, ch, "")
+    return e
 
 _NORDIC = {"finland", "sweden", "norway", "iceland", "denmark"}
 _COASTAL = {"portugal", "ireland", "croatia"}

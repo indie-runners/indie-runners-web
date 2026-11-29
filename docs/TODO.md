@@ -4,7 +4,7 @@
 
 _2026-11-29_
 
-- [ ] Fold ħ to h; drop ' and ’ (and ‘) as spaces and hyphens are dropped
-- [ ] CHANGELOG
+- [x] Fold ħ to h; drop ' and ’ (and ‘) as spaces and hyphens are dropped
+- [x] CHANGELOG
 - Measure: Xaghra/Xagħra and both Monteforte spellings find the same races; old against new over the view for the #18/#72 terms, nothing lost; `/` both tiers.
-- Unsure: whether the catalogue holds other unfolded letters (a Drive-by if so, not this ticket).
+- Settled: only Cyrillic and Greek remain unfolded, already out of scope; no Drive-by.
