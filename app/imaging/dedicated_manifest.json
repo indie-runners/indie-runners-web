@@ -126,6 +126,13 @@
     "photo_url": "https://unsplash.com/photos/aerial-view-of-city-near-mountain-during-daytime-txDX4b4n8AY?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "anta_moscow_drift",
+    "title": "Anta Moscow Drift",
+    "photographer_name": "Murat Ts.",
+    "photographer_url": "https://unsplash.com/@murtts?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/a-beautiful-church-stands-on-a-cloudy-day-4gncBIqoh74?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "antalya_ultra_maraton",
     "title": "Antalya Ultra Maraton",
     "photographer_name": "David Leonard",
@@ -145,6 +152,13 @@
     "photographer_name": "Crispin Jones",
     "photographer_url": "https://unsplash.com/@cavespider?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
     "photo_url": "https://unsplash.com/photos/a-person-walking-on-a-path-by-the-water-IrltEoc3paw?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
+    "event_slug": "arezzo_wild_trail",
+    "title": "Arezzo Wild Trail",
+    "photographer_name": "Gabriella Clare Marino",
+    "photographer_url": "https://unsplash.com/@gabiontheroad?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/a-green-field-with-a-house-in-the-distance-ichQwtVo0L0?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
     "event_slug": "athens_authentic_marathon",
@@ -399,6 +413,13 @@
     "photo_url": "https://unsplash.com/photos/a-person-sitting-on-a-stone-wall-looking-out-at-a-city-gwakijXlag8?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "cappadocia_marathon",
+    "title": "Cappadocia Marathon",
+    "photographer_name": "Daniela Cuevas",
+    "photographer_url": "https://unsplash.com/@danielacuevas?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/hot-air-balloon-contest-t7YycgAoVSw?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "cappadocia_ultra_trail",
     "title": "Cappadocia Ultra Trail (hot air balloons in the sky)",
     "photographer_name": "Timur Garifov",
@@ -509,6 +530,13 @@
     "photographer_name": "Brent Jenkins",
     "photographer_url": "https://unsplash.com/@brentjenkins?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
     "photo_url": "https://unsplash.com/photos/a-dirt-road-running-through-a-lush-green-field-nz3cmUgmZrE?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
+    "event_slug": "course_saint_cheffoise",
+    "title": "Course Saint Cheffoise",
+    "photographer_name": "Thomas MARCHAND",
+    "photographer_url": "https://unsplash.com/@thomasmarchand?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/green-body-of-water-surrounded-by-green-mountains-QrvWVfYhsCk?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
     "event_slug": "courses_pere_noel",
@@ -684,6 +712,13 @@
     "photographer_name": "Red Morley Hewitt",
     "photographer_url": "https://unsplash.com/@redvers?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
     "photo_url": "https://unsplash.com/photos/aerial-view-photography-of-cliff-near-body-of-water-rl-Y0v_RrDA?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
+    "event_slug": "engelhorn_sports_pfalztrail",
+    "title": "Engelhorn Sports Pfalztrail",
+    "photographer_name": "Ayako",
+    "photographer_url": "https://unsplash.com/@evphotography?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/evergreen-trees-in-mossy-forest-GZpKVHIEjy4?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
     "event_slug": "enschede_marathon",
@@ -1120,6 +1155,13 @@
     "photo_url": "https://unsplash.com/photos/brown-wooden-bridge-over-the-river-RmwHhLRTWow?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "hurtwood_50k",
+    "title": "Hurtwood 50k",
+    "photographer_name": "Crispin Jones",
+    "photographer_url": "https://unsplash.com/@cavespider?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/a-wooden-fence-on-a-grassy-hill-side-_I1KOGxkMcc?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "ibiza_marathon",
     "title": "Ibiza Marathon",
     "photographer_name": "Oliver Thomas",
@@ -1295,6 +1337,13 @@
     "photo_url": "https://unsplash.com/photos/a-red-lighthouse-surrounded-by-tall-grass-and-clouds-hEkxD6I1wDk?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "kyburglauf",
+    "title": "Kyburglauf",
+    "photographer_name": "Jan Huber",
+    "photographer_url": "https://unsplash.com/@jan_huber?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/brown-wooden-bridge-in-forest-during-daytime-9Ha7PgS8zgU?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "kyiv_half_marathon",
     "title": "Kyiv Half Marathon",
     "photographer_name": "D Kochub",
@@ -1440,6 +1489,13 @@
     "photographer_name": "Christopher Schaumloeffel",
     "photographer_url": "https://unsplash.com/@cs3200?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
     "photo_url": "https://unsplash.com/photos/green-trees-on-mountain-beside-river-during-daytime-idSjTa8WuSs?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
+    "event_slug": "lovcen_skyrace",
+    "title": "Lovcen Skyrace",
+    "photographer_name": "Til Man",
+    "photographer_url": "https://unsplash.com/@tlmn?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/birds-eye-view-of-mountain-yab_1LTXUMs?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
     "event_slug": "lowa_ultratrail_fraenkische",
@@ -2464,6 +2520,13 @@
     "photo_url": "https://unsplash.com/photos/aerial-view-of-mountain-near-body-of-water-during-daytime-C0qlAVbnp7w?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "tanuhegyek_trail",
+    "title": "Tanuhegyek Trail",
+    "photographer_name": "L\u00e1szl\u00f3 Glatz",
+    "photographer_url": "https://unsplash.com/@glatz0?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/a-lone-duck-swimming-in-the-water-near-a-tree-bWStPWYJL-M?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "tatra_fest",
     "title": "Tatra Fest",
     "photographer_name": "Piotr Guzik",
@@ -2884,6 +2947,13 @@
     "photo_url": "https://unsplash.com/photos/white-and-black-house-on-green-grass-field-near-lake-and-mountain-during-daytime-RVGT9Vq77PQ?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "ultramediterrania_terres_trail",
+    "title": "Ultramediterrania Terres Trail",
+    "photographer_name": "Jan Hor\u00e1k",
+    "photographer_url": "https://unsplash.com/@janhorak58?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/an-aerial-view-of-a-city-with-mountains-in-the-background-Myqn6dN_gzI?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "uniper_duesseldorf_marathon",
     "title": "Uniper Duesseldorf Marathon",
     "photographer_name": "Jared Lisack",
@@ -3155,6 +3225,13 @@
     "photographer_name": "Simon Maisch",
     "photographer_url": "https://unsplash.com/@simonmaisch?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
     "photo_url": "https://unsplash.com/photos/green-trees-under-blue-sky-during-daytime-6NDbJm4YlKk?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
+    "event_slug": "xtreme_trail_valcorchero",
+    "title": "Xtreme Trail Valcorchero",
+    "photographer_name": "David Gil de la Canal",
+    "photographer_url": "https://unsplash.com/@davidgildelacanal?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/brown-and-white-concrete-buildings-under-blue-sky-during-daytime-O_TKfMbxCqI?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
     "event_slug": "yorkshire_marathon",
