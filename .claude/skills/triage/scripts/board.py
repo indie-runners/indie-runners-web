@@ -12,6 +12,7 @@ is read from `origin`, so a role sees and promotes its own Inbox only.
   board.py list inbox ROLE [--bodies]    handoffs Sent to ROLE (CoS, Developer, ...)
   board.py list all [--bodies]           everything in this Inbox
   board.py show ITEM                     one item, body in full
+  board.py note ITEM --text T            append T to the body as a new paragraph
   board.py add --kind K --title T --body-file F
                [--inbox R] [--status S] [--from ROLE --to ROLE] [--number N]
   board.py set ITEM [--kind K] [--status S] [--inbox R] [--from ROLE]
@@ -115,21 +116,49 @@ def own_repo():
     return m.group(1)
 
 
+# Hand-written queries, not `gh project`: its item-list asked for every field
+# of every item and cost ~1,200 GraphQL points per read of 268 items
+# (2026-11-26); these cost 1 point per 100 items, field-list 100 vs 1.
+PROJECT = f'organization(login:"{OWNER}"){{projectV2(number:{NUMBER}){{'
+
+
 def project():
-    meta = json.loads(sh("gh", "project", "view", NUMBER, "--owner", OWNER,
-                         "--format", "json"))
-    fields = json.loads(sh("gh", "project", "field-list", NUMBER, "--owner",
-                           OWNER, "--format", "json", "-L", "100"))["fields"]
-    return meta["id"], {f["name"]: f for f in fields}
+    p = gql("query{" + PROJECT + "id fields(first:50){nodes{"
+            "...on ProjectV2FieldCommon{id name}"
+            "...on ProjectV2SingleSelectField{options{id name}}}}}}}"
+            )["organization"]["projectV2"]
+    return p["id"], {f["name"]: f for f in p["fields"]["nodes"]}
 
 
 def items():
-    d = json.loads(sh("gh", "project", "item-list", NUMBER, "--owner", OWNER,
-                      "--format", "json", "-L", "5000"))
-    if len(d["items"]) != d["totalCount"]:
-        sys.exit(f"read {len(d['items'])} of {d['totalCount']} items; refusing "
+    """Every item, shaped as `gh project item-list` gave them: field names
+    lowercased as keys, content {type, id, title, body}."""
+    rows, after, total = [], None, 0
+    while True:
+        page = gql("query($c:String){" + PROJECT + "items(first:100,after:$c){"
+                   "totalCount pageInfo{hasNextPage endCursor} nodes{id content{"
+                   "__typename ...on DraftIssue{id title body}"
+                   "...on Issue{title body} ...on PullRequest{title body}}"
+                   "fieldValues(first:20){nodes{"
+                   "...on ProjectV2ItemFieldSingleSelectValue{name field{...on ProjectV2FieldCommon{name}}}"
+                   "...on ProjectV2ItemFieldTextValue{text field{...on ProjectV2FieldCommon{name}}}"
+                   "}}}}}}}", **({"c": after} if after else {}))
+        page = page["organization"]["projectV2"]["items"]
+        total = page["totalCount"]
+        for n in page["nodes"]:
+            c = n["content"] or {}
+            c["type"] = c.pop("__typename", None)
+            row = {f["field"]["name"].lower(): f.get("name", f.get("text"))
+                   for f in n["fieldValues"]["nodes"] if f}
+            row.update(id=n["id"], title=c.get("title", ""), content=c)
+            rows.append(row)
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+        after = page["pageInfo"]["endCursor"]
+    if len(rows) != total:
+        sys.exit(f"read {len(rows)} of {total} items; refusing "
                  "to answer from a partial board")
-    return d["items"]
+    return rows
 
 
 # --- pure logic, covered by selftest ---------------------------------------
@@ -223,14 +252,17 @@ def find(ref, all_items, repo):
 
 
 def set_body(item, body_file, title=None):
-    di = gql("query($i:ID!){node(id:$i){...on ProjectV2Item{content{"
-             "...on DraftIssue{id}}}}}", i=item["id"])["node"]["content"]["id"]
     with tempfile.NamedTemporaryFile("w", suffix=".txt") as t:
         t.write(title or item["title"])  # the API refuses a body edit without its title
         t.flush()
         gql("mutation($d:ID!,$t:String!,$b:String!){updateProjectV2DraftIssue("
             "input:{draftIssueId:$d,title:$t,body:$b}){clientMutationId}}",
-            d=di, t_file=t.name, b_file=body_file)
+            d=item["content"]["id"], t_file=t.name, b_file=body_file)
+
+
+def appended(body, text):
+    """The body with `text` as a new paragraph at its end."""
+    return f"{body.rstrip()}\n\n{text.strip()}\n" if body.strip() else f"{text.strip()}\n"
 
 
 def print_items(rows, bodies):
@@ -251,6 +283,7 @@ def main():
     p = sub.add_parser("list"); p.add_argument("view"); p.add_argument("role", nargs="?")
     p.add_argument("--bodies", action="store_true")
     p = sub.add_parser("show"); p.add_argument("item")
+    p = sub.add_parser("note"); p.add_argument("item"); p.add_argument("--text", required=True)
     p = sub.add_parser("add")
     p.add_argument("--kind", required=True, choices=STATUSES)
     p.add_argument("--title", required=True); p.add_argument("--body-file", required=True)
@@ -277,6 +310,15 @@ def main():
         return print_items(view(a.view, items(), repo, a.role), a.bodies)
     if a.cmd == "show":
         return print_items([find(a.item, items(), repo)], True)
+    if a.cmd == "note":
+        item = find(a.item, items(), repo)
+        if item["content"].get("type") != "DraftIssue":
+            sys.exit("not a draft")
+        with tempfile.NamedTemporaryFile("w", suffix=".md") as t:
+            t.write(appended(item["content"].get("body", ""), a.text)); t.flush()
+            set_body(item, t.name)
+        print(f"{item['id']}  noted")
+        return
 
     pid, fields = project()
     if a.cmd == "add":
@@ -384,6 +426,8 @@ def selftest():
             raise AssertionError(f"{kind}/{status} accepted")
         except SystemExit:
             pass
+    assert appended("a\n\n", "PM, 12-02: b") == "a\n\nPM, 12-02: b\n"
+    assert appended("", "b") == "b\n"
     assert rate_limited("GraphQL: API rate limit exceeded for user ID 871314.")
     assert rate_limited("HTTP 403: You have exceeded a secondary rate limit")
     assert not rate_limited("GraphQL: Could not resolve to a node")
