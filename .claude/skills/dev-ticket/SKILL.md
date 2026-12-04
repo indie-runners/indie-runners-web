@@ -97,7 +97,8 @@ rescoped. Commit it, then open the draft — that is `wip`:
 
 ```bash
 git push -u origin fix/<slug>
-gh pr create --draft --base master --title "<title>" --body "Closes #<N>"
+gh pr create --draft --base master --title "<title>" \
+  --body $'Public text added: <summary>\n\nCloses #<N>'
 ```
 
 ## 3. Build, then verify by running it
@@ -132,7 +133,9 @@ git diff master --numstat -- docs/ | awk '{n+=$1} END {print n}'   # ≤ 100
 
 Then the PM's block: believed → found · changed, by file · verified,
 which tier and how · version · migration and deploy flag. Push, put
-that block in the PR body under `Closes #N`, and mark it ready —
+that block in the PR body under `Closes #N`, with the first line
+`Public text added: <summary>` brought up to date with the whole diff
+(or `none`), and mark it ready —
 **out of draft is the handover**, not the message; the PM reads the
 PR, not your terminal.
 
