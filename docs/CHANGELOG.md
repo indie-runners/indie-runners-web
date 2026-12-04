@@ -13,8 +13,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   later session may do, and the repo named no owner for them. **New
   belief:** those paths, and `.github/CODEOWNERS` itself, need Paulo's
   review. `.github/CODEOWNERS` names him; `docs/REPO_SETTINGS.md` records
-  the ruleset he will set (pull request, code owner review, empty bypass
-  list) and the command that reads it back.
+  all seven rules of the ruleset, the three he will set (code owner review,
+  pull request, empty bypass list) among them, and the command that reads
+  it back.
 - **Cost:** nothing is enforced by this change. The file only takes effect
   once the ruleset requires code owner review, which is Paulo's to set.
 - **Verified:** GitHub's `codeowners/errors` check on this branch returns no
