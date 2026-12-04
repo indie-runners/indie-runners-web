@@ -1,10 +1,12 @@
-# TODO: #88 — search misses ħ and the typographic apostrophe
+# TODO: #104 — owner review on role and agent config files
 
 > The developer's per-ticket checklist, overwritten by the next ticket.
 
-_2026-11-29_
+_2026-12-04_
 
-- [x] Fold ħ to h; drop ' and ’ (and ‘) as spaces and hyphens are dropped
-- [x] CHANGELOG
-- Measure: Xaghra/Xagħra and both Monteforte spellings find the same races; old against new over the view for the #18/#72 terms, nothing lost; `/` both tiers.
-- Settled: only Cyrillic and Greek remain unfolded, already out of scope; no Drive-by.
+- [ ] `.github/CODEOWNERS`: `docs/roles/`, `.claude/`, `CLAUDE.md`, itself
+- [ ] `docs/REPO_SETTINGS.md`: the ruleset Paulo will set, and the read-back command
+- [ ] FILE_TREE, CHANGELOG
+- Measure: GitHub's own check of the CODEOWNERS file on this branch; the read-back, run once, quoted in the PR.
+- Unsure: what access the read-back needs to show the bypass list.
+- No setting is changed by this ticket.
