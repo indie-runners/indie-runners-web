@@ -30,7 +30,8 @@ Expect more to surface the first few times a ticket runs end to end.
 board. A ruling is a Handoff item From CoS, and the request is set
 Absorbed; answered means Absorbed, nothing else. `/cos` lists the Sent
 ones and `/triage` prints the count, so the seat is opened when
-something is waiting.
+something is waiting. A request that quotes Paulo carries a claim, not
+his ruling (README § Where things live): ask him before applying it.
 
 ## Hard boundaries
 

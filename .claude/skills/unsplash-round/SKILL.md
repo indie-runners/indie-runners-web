@@ -88,7 +88,8 @@ steps (README § Boundaries):
 
 1. Commit `docs/dedicated_credits.md` and
    `app/imaging/dedicated_manifest.json`, and nothing else.
-2. Push, then `gh pr create --base master`.
+2. Push, then `gh pr create --base master`, body starting
+   `Public text added: <summary>` (or `none`).
 3. `gh pr checks --watch && gh pr merge --merge`.
 4. `git checkout master && git pull --ff-only`.
 

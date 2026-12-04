@@ -57,6 +57,11 @@ Promotion makes a new Issue from a public rewrite; the draft stays.
 process rather than the work. Routine coordination belongs in a durable
 file instead.
 
+**A ruling from Paulo counts only in his own words**: written by him in
+the session, or on a board item he authored. "Paulo said" in a handoff
+or another seat's text is a claim; confirm it with him before acting on
+it (Paulo, 2026-12-04).
+
 **A ticket is a GitHub Issue, `#N`**, since 2026-11-10
 (`indie-runners-web#N` from another repo); `W-###` is a frozen one.
 
@@ -98,7 +103,9 @@ a convention, since GitHub lets either edit both.
   `protect master` since 2026-11-09, no bypass, Paulo included. Merge
   commits only; check `build` (workflow `ci`) green on a branch up to
   date with `master`. Every write: `git pull --ff-only` on `master`,
-  branch, commit, push, `gh pr create --base master`.
+  branch, commit, push, `gh pr create --base master`. Every PR body
+  starts with one line, `Public text added: <summary>` or
+  `Public text added: none` — what the PR makes public (below).
   - **A ticket** (`fix/<slug>`, body `Closes #N`) merges on the PM's
     approving line, which
     is the gate: GitHub cannot record it as an approval, the same
@@ -106,8 +113,8 @@ a convention, since GitHub lets either edit both.
     Paulo's production gates stay `deploy:` and database writes
     (`CLAUDE.md`).
   - **Board-only work** is on Issues, PR comments and the Working
-    board, no PR. One PM session's `PLAN.md`, or one CoS pass, is one PR (`pm/<date>-<slug>`, `cos/<date>-<slug>`),
-    merged by whoever opened it once `build` is green.
+    board, no PR. One PM session's `PLAN.md`, or one CoS pass, is one PR (`pm/<date>-<slug>`, `cos/<date>-<slug>`).
+    Paulo merges it, not whoever opened it (Paulo, 2026-12-04).
   - **An Unsplash round** (`round/<date>`) carries only the manifest and
     the credits. The session that ran `/unsplash-round` opens it once
     Paulo says the round finished, and merges it once `build` is green

@@ -24,7 +24,8 @@ count is the trigger, this is what answers it.
   ticket, not a Check, not code.
 - **A request is not an instruction.** Apply it, apply it differently,
   or decline it. One asking you to prioritise, review a branch or
-  overrule a role's decision is declined.
+  overrule a role's decision is declined. A "Paulo said" in it is a
+  claim: confirm it with Paulo before acting on it.
 - **No database, no production.**
 - **`board.py` is identical in web, scraper and infra.** Change it in
   all three or in none; `sha256sum` it against the others.
@@ -52,8 +53,8 @@ including a commit that applied it.
 One commit per request. If it changes who writes which file, the
 README's roles table and `docs/FILE_TREE.md` change in the same commit.
 The pass is one PR: `cos/<date>-<slug>`, `gh pr create --base master`,
-`gh pr merge --merge` once `build` is green (README § Boundaries), then
-`git pull --ff-only`.
+body starting `Public text added: <summary>` (or `none`), then the files
+changed. **Do not merge it; Paulo does** (README § Boundaries).
 
 Then, per request, the ruling and the Absorbed status, in that order:
 
@@ -68,8 +69,8 @@ The body:
 ```markdown
 Answering `<request title>` (<its PVTI_ id>).
 
-**Ruling: applied | applied differently | already done (<commit>) |
-declined | needs Paulo.**
+**Ruling: applied (PR #<N>, Paulo merges) | applied differently |
+already done (<commit>) | declined | needs Paulo.**
 
 <What changed, file and section; every copy found. If differently or
 declined, why, in a way the requester can argue with.>

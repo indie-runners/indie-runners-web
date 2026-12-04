@@ -101,7 +101,8 @@ Priority order is the brief's. A ticket ranked high but not next gets
 `not-next` and a comment: what it waits on, which to take instead. A
 frozen `W-###` is refiled this way when wanted (`pm.md` § Writing a
 ticket). Tickets, drops, label changes and board items need no PR;
-`PLAN.md` goes in one `pm/<date>-<slug>` PR.
+`PLAN.md` goes in one `pm/<date>-<slug>` PR, body starting
+`Public text added: <summary>` (or `none`). Paulo merges it, not you.
 
 ## 4. Checks
 

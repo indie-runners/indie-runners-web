@@ -24,7 +24,8 @@ One ticket. Start to finish. Then the next one.
    git worktree add ../irw-<N> -b fix/whatever
    ```
    With step 3's first commit, push and open a **draft** PR, body
-   `Closes #N`: that is `wip` (GitHub refuses a PR with no commits).
+   `Public text added: <summary>` then `Closes #N`: that is `wip`
+   (GitHub refuses a PR with no commits).
 3. **Rewrite `docs/TODO.md` for this ticket.** Keep its two-line header,
    with today's date and your ticket id; wipe the rest — it carries
    nothing across tickets. An item that outlives your
@@ -36,7 +37,8 @@ One ticket. Start to finish. Then the next one.
 6. **Document.** Changelog with a version bump; ARCHITECTURE if a contract
    changed; FILE_TREE if the diff added, moved or removed a file.
 7. **Say the branch is ready: push, put the "Verified" summary in the
-   PR body under `Closes #N`, and `gh pr ready`** — public (README
+   PR body under `Closes #N`, update its first line
+   (`Public text added: …`) to the whole diff, and `gh pr ready`** — public (README
    § Boundaries). Out of draft is the handover — the PM cannot see your
    terminal. `gh pr ready --undo` while you fix a block, `gh pr ready`
    again when fixed. The PM reviews and ends with one line:
