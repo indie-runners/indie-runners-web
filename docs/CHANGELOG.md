@@ -4,6 +4,27 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.98] — 2026-12-04
+
+### Added — code owners for the role and agent config files (#104)
+
+- **Wrong belief: a pull request and a green `build` are enough of a gate
+  for every path.** `docs/roles/`, `.claude/` and `CLAUDE.md` set what each
+  later session may do, and the repo named no owner for them. **New
+  belief:** those paths, and `.github/CODEOWNERS` itself, need Paulo's
+  review. `.github/CODEOWNERS` names him; `docs/REPO_SETTINGS.md` records
+  all seven rules of the ruleset, the three he will set (code owner review,
+  pull request, empty bypass list) among them, and the command that reads
+  it back.
+- **Cost:** nothing is enforced by this change. The file only takes effect
+  once the ruleset requires code owner review, which is Paulo's to set.
+- **Verified:** GitHub's `codeowners/errors` check on this branch returns no
+  errors, so the syntax parses and the owner resolves. The read-back was run
+  once with push access: `require_code_owner_review: false`, as expected
+  before the setting is on, and `bypass_actors: null`. No app code changed,
+  so neither tier was run. **Not verified:** the bypass list as an account
+  that administers the ruleset sees it, and enforcement itself.
+
 ## [1.9.97] — 2026-11-29
 
 ### Fixed — search folds ħ and ignores apostrophes (#88)

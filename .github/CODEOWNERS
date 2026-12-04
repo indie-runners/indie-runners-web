@@ -1,0 +1,6 @@
+# The files that set what every role, skill and agent session may do.
+# Enforced only once the ruleset requires code owner review (docs/REPO_SETTINGS.md).
+/docs/roles/        @moralescastillo
+/.claude/           @moralescastillo
+/CLAUDE.md          @moralescastillo
+/.github/CODEOWNERS @moralescastillo

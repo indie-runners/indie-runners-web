@@ -75,6 +75,7 @@ indie-runners-web/
 │   ├── CHANGELOG.md
 │   ├── FILE_TREE.md
 │   ├── IMAGING.md         # Ops reference for the offline tile image pipeline: bucket, CLI, add-a-photo, bump-a-version
+│   ├── REPO_SETTINGS.md   # GitHub settings Paulo sets by hand: the protect-master ruleset's target, and the command that reads it back (#104)
 │   ├── stock_credits.md      # Photographer + Unsplash link per {terrain}_{NN} slot; source of stock_manifest.json
 │   └── dedicated_credits.md  # Photographer + Unsplash link per dedicated event slug
 ├── exports/               # GITIGNORED: reports/ (audits), evidence/ (private detail per ticket), LOCAL.md, private-terms.txt (W-111); README § Boundaries
@@ -123,6 +124,7 @@ indie-runners-web/
 │       └── nav.js         # Vanilla JS: nav avatar dropdown toggle (click / outside-click / Escape)
 ├── .githooks/             # pre-commit + pre-merge-commit + commit-msg -> denylist.sh: refuse private terms in added lines, paths, messages, from exports/private-terms.txt (W-111, W-114; ARCHITECTURE § Local development)
 ├── .github/
+│   ├── CODEOWNERS         # Paulo owns docs/roles/, .claude/, CLAUDE.md and this file; enforced once the ruleset requires code owner review (#104)
 │   ├── ISSUE_TEMPLATE/ticket.md  # The PM's ticket headings: what is wrong, evidence, acceptance, out of scope, source
 │   └── workflows/
 │       └── ci.yml         # docker build, plus migrations/ applied on the scraper's pinned baseline (one read-only secret); no deploy
