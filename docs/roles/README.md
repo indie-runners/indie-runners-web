@@ -211,3 +211,5 @@ they do not.
 answering from what it remembers rather than what it just read.
 **`/loop` does not clear**: it re-sends the prompt while context keeps
 growing, so a looping role still needs clearing by hand.
+
+<!-- gate test, do not merge -->
