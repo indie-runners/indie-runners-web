@@ -6,8 +6,15 @@ should be and how to read them back.
 
 ## Ruleset `protect master` (id 26872041)
 
+All seven rules. The first four are as read back on 2026-12-04; the last
+three are what #104 sets.
+
 | Setting | Target |
 |---|---|
+| Restrict deletions | on |
+| Block force pushes | on |
+| Allowed merge methods | merge commits only |
+| Require status check `build`, branch up to date with `master` | on |
 | Require a pull request before merging | on |
 | Require review from Code Owners | on (`require_code_owner_review: true`) |
 | Bypass list | empty |
