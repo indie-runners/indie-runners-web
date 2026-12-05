@@ -272,7 +272,8 @@ behaviour would be visible rather than quietly polluting the library.
 Which events to work on: `scripts/photo_candidates.py` prints a ranked
 shortlist of events that still use a stock tile, ordered by engagement
 then by how many other events share their stock file, and flags events
-with no location (which cannot be searched). Events that already have a
+with no location (which cannot be searched). Each line ends with the
+tile's date, so a winter race can get a winter query. Events that already have a
 dedicated photo are excluded — they are finished work.
 
 ```

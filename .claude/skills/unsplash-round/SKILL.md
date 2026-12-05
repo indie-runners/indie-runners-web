@@ -43,6 +43,12 @@ the script prints (it is the string the tile renders):
   round stops at that line.
 - A location another remaining event shares (Berlin, London…): flag it;
   query a district, or leave it off.
+- **Season:** read the date after `·` (the tile's), month from the start
+  date. December to February in the northern hemisphere, June to August
+  in the southern (judge from the location and country): flag it as
+  winter and propose a winter query, the location plus `winter` or
+  `snow`. A date of `TBC` or `<year> (TBC)` has no month: say "no month,
+  season not checked", and do not flag it.
 
 Paulo agrees, edits or drops lines in chat. Do not write the file until he
 agrees.

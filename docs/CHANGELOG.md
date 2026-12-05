@@ -4,6 +4,30 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.99] — 2026-12-05
+
+### Changed — an Unsplash round shows each event's date (#97)
+
+- **Wrong belief: a place is enough to pick its photo.**
+  `scripts/photo_candidates.py` printed no date, and step 2 of the
+  `unsplash-round` skill built each query from the location alone, so a
+  January race could get a summer photo of the same place. **New belief:**
+  the season matters. Each candidate now ends with the tile's date
+  (`race_date_display`, read from the `list_races` call the script already
+  made, so no new query). A TBC event with no tile prints `TBC`. Step 2
+  flags winter at the event's location (December to February north, June
+  to August south), proposes a winter query, and says "no month, season
+  not checked" for a date without a month.
+- **Cost:** nothing on the site. A round had no way to see the season.
+- **Verified:** one run from the branch against the database, `--limit 300`
+  (full output in `evidence #97`). `Polar Bear Trail — Maastricht,
+  netherlands · 10 Jan 2027` is winter by step 2, and `Stubai Ultratrail —
+  Neustift, austria · 2 – 3 Jul 2027` is not. `Trail De Plaintel ·
+  November 2027 (TBC)` shows its month, and two TBC events with no tile
+  print `TBC`. No southern-hemisphere event was among the candidates. The
+  flag is the session's under step 2, not the script's. No app code
+  changed, so neither tier was run.
+
 ## [1.9.98] — 2026-12-04
 
 ### Added — code owners for the role and agent config files (#104)
