@@ -36,6 +36,8 @@ The location shown is read from RaceService itself, so it is exactly the
 string the home page tile renders (race_location off the earliest-dated
 race, not an aggregate). A photo is picked for the event as the site
 presents it, so the search query should start from the rendered value.
+The date beside it is the tile's too (race_date_display), so a round can
+tell a winter race from a summer one at the same place.
 """
 
 from __future__ import annotations
@@ -90,8 +92,8 @@ def main() -> int:
         # key resolve differently in Postgres than in the Python first-see
         # loop. Calling the same code the index route calls makes the value
         # the rendered one by construction.
-        tile_locations = {
-            item.event_slug: item.location
+        tiles = {
+            item.event_slug: item
             for item in RaceService(db).list_races(RaceFilters())
         }
 
@@ -189,16 +191,17 @@ def main() -> int:
             tbc = " [TBC]" if r.occurrence_status == "tbc" else ""
             # No location means the search step has no query to build, so
             # flag it rather than letting it read as an ordinary candidate.
-            location = (
-                tile_locations.get(r.event_slug) or "NO LOCATION — cannot search"
-            )
+            tile = tiles.get(r.event_slug)
+            location = (tile and tile.location) or "NO LOCATION — cannot search"
+            # An event the home page doesn't list has no tile, so no display to borrow.
+            when = (tile and tile.race_date_display) or ("TBC" if tbc else "—")
             # events_on_file, not shared_with: the count includes this event,
             # so 1 means the file is unique to it.
             print(
                 f"{engagement:>10}  events_on_file={r.shared_by:<3} "
                 f"{r.terrain or '?':<6} {r.event_slug}{tbc}"
             )
-            print(f"{'':>10}  {r.name} — {location}, {r.country or '??'}")
+            print(f"{'':>10}  {r.name} — {location}, {r.country or '??'} · {when}")
 
         print()
         print("terrain buckets (stock files in the manifest):")
@@ -214,7 +217,8 @@ def main() -> int:
             1 for r in candidates if r.going_count == 0 and r.interested_count == 0
         )
         no_location = sum(
-            1 for r in candidates if not tile_locations.get(r.event_slug)
+            1 for r in candidates
+            if not (r.event_slug in tiles and tiles[r.event_slug].location)
         )
         print()
         print(
