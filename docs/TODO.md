@@ -9,4 +9,5 @@ _2026-12-05_
 - [x] IMAGING, CHANGELOG
 - Measure: one run against the database from this worktree; one winter event flagged by step 2, one summer event not. Full output to `evidence #97`.
 - Unsure: the flag is the session's (acceptance 2), not the script's, so the run shows dates and the PR shows step 2 applied to them.
+- Found: some shortlisted events have no home-page tile (Drive-by filed); no southern-hemisphere candidate to test June–August on.
 - Owned path: `.claude/` needs code owner review as well as the PM's line.

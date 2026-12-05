@@ -14,13 +14,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   January race could get a summer photo of the same place. **New belief:**
   the season matters. Each candidate now ends with the tile's date
   (`race_date_display`, read from the `list_races` call the script already
-  made, so no new query). A TBC event with no tile prints `TBC`. Step 2
+  made, so no new query). A TBC event with no tile prints `TBC`, any other `—`. Step 2
   flags winter at the event's location (December to February north, June
   to August south), proposes a winter query, and says "no month, season
-  not checked" for a date without a month.
+  not checked" for a date without a month (`TBC`, `<year> (TBC)`, `—`).
 - **Cost:** nothing on the site. A round had no way to see the season.
-- **Verified:** one run from the branch against the database, `--limit 300`
-  (full output in `evidence #97`). `Polar Bear Trail — Maastricht,
+- **Verified:** a run from the branch against the database, `--limit 300`,
+  after the last code change (full output in `evidence #97`). `Polar Bear Trail — Maastricht,
   netherlands · 10 Jan 2027` is winter by step 2, and `Stubai Ultratrail —
   Neustift, austria · 2 – 3 Jul 2027` is not. `Trail De Plaintel ·
   November 2027 (TBC)` shows its month, and two TBC events with no tile

@@ -47,7 +47,7 @@ the script prints (it is the string the tile renders):
   date. December to February in the northern hemisphere, June to August
   in the southern (judge from the location and country): flag it as
   winter and propose a winter query, the location plus `winter` or
-  `snow`. A date of `TBC` or `<year> (TBC)` has no month: say "no month,
+  `snow`. A date of `TBC`, `<year> (TBC)` or `—` has no month: say "no month,
   season not checked", and do not flag it.
 
 Paulo agrees, edits or drops lines in chat. Do not write the file until he

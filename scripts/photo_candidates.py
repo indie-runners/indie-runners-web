@@ -193,7 +193,7 @@ def main() -> int:
             # flag it rather than letting it read as an ordinary candidate.
             tile = tiles.get(r.event_slug)
             location = (tile and tile.location) or "NO LOCATION — cannot search"
-            # A TBC event with no year has no tile, so no display to borrow.
+            # An event the home page doesn't list has no tile, so no display to borrow.
             when = (tile and tile.race_date_display) or ("TBC" if tbc else "—")
             # events_on_file, not shared_with: the count includes this event,
             # so 1 means the file is unique to it.
