@@ -112,6 +112,13 @@
     "photo_url": "https://unsplash.com/photos/rocky-foreground-with-pine-trees-and-mountain-range-SPCqCYzMSGY?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "alut_algarviana_ultra",
+    "title": "Alut Algarviana Ultra",
+    "photographer_name": "Ethan Bucher",
+    "photographer_url": "https://unsplash.com/@ifennnnn?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/a-large-rock-formation-in-the-middle-of-a-body-of-water-ivLWfjLBWfw?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "amsterdam_marathon",
     "title": "Amsterdam Marathon",
     "photographer_name": "Gaurav Jain",
@@ -245,6 +252,13 @@
     "photo_url": "https://unsplash.com/photos/a-statue-of-a-man-standing-on-top-of-a-tower-Wa9gkmHOTf8?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "berchtesgaden",
+    "title": "Berchtesgaden",
+    "photographer_name": "Patrick Decker",
+    "photographer_url": "https://unsplash.com/@wndrlst_pctrs?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/a-town-with-a-mountain-in-the-background-iVIvUMUi-80?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "berjatrail",
     "title": "Berjatrail",
     "photographer_name": "Thomas MARCHAND",
@@ -313,6 +327,20 @@
     "photographer_name": "Kamil",
     "photographer_url": "https://unsplash.com/@montizoot?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
     "photo_url": "https://unsplash.com/photos/green-and-brown-mountain-under-white-clouds-during-daytime-AmY61LY9LnM?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
+    "event_slug": "bilbao_night_fest",
+    "title": "Bilbao Night Fest",
+    "photographer_name": "Niclas Dehmel",
+    "photographer_url": "https://unsplash.com/@niclasde?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/building-beside-body-of-water-bAfk_mr8VU4?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
+    "event_slug": "black_beacon_mountain",
+    "title": "Black Beacon Mountain",
+    "photographer_name": "Samuel Thompson",
+    "photographer_url": "https://unsplash.com/@samuelthomps0n?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/aerial-view-photography-of-mountain-range-under-golden-hour-gfkNnpMdu-Q?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
     "event_slug": "black_forest_trailrun",
@@ -448,6 +476,13 @@
     "photo_url": "https://unsplash.com/photos/a-grand-chateau-covered-in-ivy-with-formal-gardens--65X1iEZQ7A?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "catalkaya_ultra",
+    "title": "Catalkaya Ultra",
+    "photographer_name": "Deniz Demirci",
+    "photographer_url": "https://unsplash.com/@ddography?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/a-foggy-hillside-with-houses-and-trees-in-the-foreground-eXQWkskn1PQ?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "cez_runtour_series",
     "title": "Cez Runtour Series",
     "photographer_name": "Victoria Chernitsova",
@@ -474,6 +509,13 @@
     "photographer_name": "Nicholas Beel",
     "photographer_url": "https://unsplash.com/@nick_?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
     "photo_url": "https://unsplash.com/photos/brown-wooden-fence-in-forest-during-daytime-2xc1kT-MBFQ?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
+    "event_slug": "city_trail_6",
+    "title": "City Trail 6",
+    "photographer_name": "Nikita Nikitenko",
+    "photographer_url": "https://unsplash.com/@nikkitenkos?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/a-person-riding-skis-across-a-snow-covered-forest-_hb3BAVkFs4?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
     "event_slug": "cluj_ecotrail_ultramarathon",
@@ -614,6 +656,13 @@
     "photographer_name": "Jo\u00e3o Pedro Schmitz",
     "photographer_url": "https://unsplash.com/@jpedroschmitz?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
     "photo_url": "https://unsplash.com/photos/a-view-of-a-city-from-a-high-point-of-view-4XWaUxxxtx4?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
+    "event_slug": "dirt_half_challenge",
+    "title": "Dirt Half Challenge",
+    "photographer_name": "John Mosquera",
+    "photographer_url": "https://unsplash.com/@tradexy?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/a-couple-of-boats-floating-down-a-river-next-to-a-bridge-6s3MWTOsYVE?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
     "event_slug": "dolnoslaski_festiwal_biegow",
@@ -887,6 +936,13 @@
     "photographer_name": "RAVI TRIPATHI",
     "photographer_url": "https://unsplash.com/@ravi_kay?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
     "photo_url": "https://unsplash.com/photos/gray-concrete-bridge-over-river-27UG-uqd2e8?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
+    "event_slug": "glanageenty_races",
+    "title": "Glanageenty Races",
+    "photographer_name": "K. Mitch Hodge",
+    "photographer_url": "https://unsplash.com/@kmitchhodge?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/aerial-photography-of-island-during-daytime-Va1XI22uV4o?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
     "event_slug": "glen_ogle_33",
@@ -1281,6 +1337,13 @@
     "photo_url": "https://unsplash.com/photos/a-couple-of-red-gondolas-hanging-from-a-wire-_2kUoITCwZk?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "kazimierz_dolny_race",
+    "title": "Kazimierz Dolny Race",
+    "photographer_name": "Krzysztof",
+    "photographer_url": "https://unsplash.com/@krzysztof_h?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/a-stone-castle-tower-rises-above-a-dense-green-forest-ur5Id5uDkWs?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "kielder_marathon",
     "title": "Kielder Marathon",
     "photographer_name": "Dan Smedley",
@@ -1419,6 +1482,13 @@
     "photographer_name": "MediaEcke",
     "photographer_url": "https://unsplash.com/@mediaecke?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
     "photo_url": "https://unsplash.com/photos/people-walking-near-brown-concrete-building-during-daytime-qcJU5_0vbOY?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
+    "event_slug": "lemkowyna_winter_trail",
+    "title": "Lemkowyna Winter Trail",
+    "photographer_name": "Yang",
+    "photographer_url": "https://unsplash.com/@yangshuo?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/snowfield-with-dried-trees-uYHYGgvkz_Y?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
     "event_slug": "life_run_berlin",
@@ -2149,6 +2219,13 @@
     "photo_url": "https://unsplash.com/photos/a-couple-of-people-standing-outside-of-a-building-dU2oRwiFNHA?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "saetila_trail",
+    "title": "Saetila Trail",
+    "photographer_name": "Leandra Rieger",
+    "photographer_url": "https://unsplash.com/@leandrarieger?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/a-lake-surrounded-by-trees-with-a-sunset-in-the-background-K8wU0b5iFyk?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "sainte_trail_urbain",
     "title": "Sainte Trail Urbain",
     "photographer_name": "Chris",
@@ -2625,6 +2702,13 @@
     "photo_url": "https://unsplash.com/photos/green-trees-on-mountain-under-blue-sky-during-daytime-0uIi4F1_HT0?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "trail_del_cinghiale",
+    "title": "Trail Del Cinghiale",
+    "photographer_name": "Paolo D'Andrea",
+    "photographer_url": "https://unsplash.com/@pawelmc?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/green-and-brown-trees-on-mountain-during-daytime-JMn0JpkLcB8?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "trail_dello_sciamano",
     "title": "Trail Dello Sciamano",
     "photographer_name": "Daniel Vogel",
@@ -3017,6 +3101,13 @@
     "photo_url": "https://unsplash.com/photos/green-and-yellow-grapes-during-daytime-c9Gmnk3oKgE?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "valoween_trail",
+    "title": "Valoween Trail",
+    "photographer_name": "Pierre Guerin",
+    "photographer_url": "https://unsplash.com/@pierreguerin?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/snow-covered-mountain-under-cloudy-sky-during-daytime-Ewpn4RrkMWk?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "valtellina_wine_trail",
     "title": "Valtellina Wine Trail",
     "photographer_name": "livia roman",
@@ -3120,6 +3211,13 @@
     "photographer_name": "oskar holm",
     "photographer_url": "https://unsplash.com/@jensholm?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
     "photo_url": "https://unsplash.com/photos/green-grass-field-under-blue-sky-during-daytime-CEp45R4wpcE?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
+    "event_slug": "winter_trail",
+    "title": "Winter Trail",
+    "photographer_name": "Maksym Kytsiuk",
+    "photographer_url": "https://unsplash.com/@kytsiuk?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/a-snow-covered-mountain-with-a-house-in-the-distance-b2fENo_CwuQ?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
     "event_slug": "winter_trail_malopolska",
@@ -3241,11 +3339,25 @@
     "photo_url": "https://unsplash.com/photos/brick-wall-ZmGQAaWSUkE?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
+    "event_slug": "zagreb_half_marathon",
+    "title": "Zagreb Half Marathon",
+    "photographer_name": "Lukas",
+    "photographer_url": "https://unsplash.com/@zg_aerials?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/an-aerial-view-of-a-city-with-red-roofs-XErcvgcD6EQ?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
     "event_slug": "zagreb_marathon",
     "title": "Zagreb Marathon",
     "photographer_name": "martin bennie",
     "photographer_url": "https://unsplash.com/@martinbennie?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
     "photo_url": "https://unsplash.com/photos/a-person-standing-in-front-of-a-white-building-with-a-red-roof-b5pNdvkMDs0?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
+  },
+  {
+    "event_slug": "zawojski_festiwal_biegowy",
+    "title": "Zawojski Festiwal Biegowy",
+    "photographer_name": "Tom Jur",
+    "photographer_url": "https://unsplash.com/@tomjur?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText",
+    "photo_url": "https://unsplash.com/photos/a-view-of-a-mountain-range-with-rocks-and-grass-1Jk6bdW8zeA?utm_source=indie_runners&utm_medium=referral&utm_content=creditCopyText"
   },
   {
     "event_slug": "zimowy_bieg_zboja",
