@@ -90,7 +90,7 @@ def main() -> int:
     )
     args = parser.parse_args()
     if args.recent and args.by_collision:
-        parser.error("--recent and --by-collision are two orders; pass one.")
+        parser.exit(2, "--recent and --by-collision are two orders; pass one.\n")
 
     dedicated_slugs = load_dedicated_slugs()
     print(f"loaded {len(dedicated_slugs)} dedicated slugs (excluded from the list)")

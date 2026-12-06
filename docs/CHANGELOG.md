@@ -24,8 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   from 2026-12-03 down to 2026-11-15; over all candidates the dates never
   rise and none is missing. `--recent --country Poland` listed only
   Polish events, in the same order. None of the 16 events dedicated on
-  2026-12-05 appears. `--recent --by-collision` exits 2 with one message
-  line under argparse's usage. The default order prints no "first shown"
+  2026-12-05 appears. `--recent --by-collision` exits 2 with one line. The default order prints no "first shown"
   line. No app code changed, so neither tier was run.
 
 ## [1.9.100] — 2026-12-06
