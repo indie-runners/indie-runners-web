@@ -113,9 +113,11 @@ a convention, since GitHub lets either edit both.
   starts with one line, `Public text added: <summary>` or
   `Public text added: none` — what the PR makes public (below).
   - **A ticket** (`fix/<slug>`, body `Closes #N`) merges on the PM's
-    approving line, which
-    is the gate: GitHub cannot record it as an approval, the same
-    account opens every PR. The developer runs `gh pr merge --merge`.
+    approving line, which is the gate; it is a comment, not a GitHub
+    approval. A ticket that touches a path in `.github/CODEOWNERS` also
+    needs Paulo's approving review before GitHub lets it merge
+    (`docs/REPO_SETTINGS.md`, #109): the developer asks him for it once
+    the line approves. The developer runs `gh pr merge --merge`.
     Paulo's production gates stay `deploy:` and database writes
     (`CLAUDE.md`).
   - **Board-only work** is on Issues, PR comments and the Working
