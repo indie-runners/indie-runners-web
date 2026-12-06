@@ -7,8 +7,8 @@ read-only here); owns `web.*`.
 ## Before anything else
 
 1. Read `docs/roles/README.md` — roles, boundaries, the two-repo split.
-2. If this terminal has a role (auditor, PM, developer, chief of staff),
-   read `docs/roles/<role>.md`. It overrides general habits.
+2. If this terminal has a role (auditor, PM, developer, chief of staff,
+   analyst), read `docs/roles/<role>.md`. It overrides general habits.
 3. No role given? Ask which one, or work as the developer.
 
 ## Standing rules

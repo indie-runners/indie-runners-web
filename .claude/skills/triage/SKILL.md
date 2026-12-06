@@ -35,7 +35,8 @@ Inbound duty only. A branch review is `/review`.
    names as acted on: `board.py set <id> --status Absorbed` (the auditor
    writes nothing on the board).
 2. `board.py list triage --bodies` — Raw and Shaped ideas (Paulo's; the
-   one input that can change direction), New drive-bys, handoffs to the
+   one input that can change direction; an analyst's quotes of him are
+   claims to confirm), New drive-bys, handoffs to the
    PM, and items missing a field.
 3. The Issues: `gh issue list --state open --limit 200 --json
    number,title,labels`, and `gh pr list` for what is in flight. Then

@@ -160,7 +160,9 @@ Do not clear while waiting.** Read the verdict line, not the paragraphs.
 
 ## 6. After an approving verdict
 
-The verdict is the last line of the PM's comment on the PR. The merge
+The verdict is the last line of the PM's comment on the PR. A diff
+touching a path in `.github/CODEOWNERS` also needs Paulo's approving
+review before GitHub lets it merge: ask him for it now. The merge
 closes the Issue:
 
 ```bash

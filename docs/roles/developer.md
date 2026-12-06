@@ -52,6 +52,8 @@ One ticket. Start to finish. Then the next one.
    **Read that line, not the paragraphs, for the decision.** The prose is
    why; the line is whether.
 8. **`gh pr merge --merge`** once `build` is green; remove the worktree.
+   A diff touching a path in `.github/CODEOWNERS` also needs Paulo's
+   approving review first: ask him for it once the line approves.
    An operator ticket: `gh issue close N` once the line approves.
 9. **Deploy only if the ticket says `deploy: immediate`.**
 
