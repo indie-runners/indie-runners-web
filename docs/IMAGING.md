@@ -279,6 +279,7 @@ dedicated photo are excluded — they are finished work.
 ```
 python scripts/photo_candidates.py --limit 30
 python scripts/photo_candidates.py --by-collision --country Germany
+python scripts/photo_candidates.py --recent        # newest on the site first
 ```
 
 The batch pattern. `publish_all` walks every file under `inputs/`, so
