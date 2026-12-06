@@ -4,6 +4,34 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.102] — 2026-12-06
+
+### Fixed — the event page's back link keeps the filters across a race pick (#45)
+
+- **Wrong belief: the `Referer` is enough to find the filtered index.** It
+  names only the previous page. A race pick in the event's table is a full
+  navigation, so the event page became its own referrer and "← All events"
+  fell back to `/`. **Cost:** a runner who filtered the index and compared
+  two races of one event had to set the filters again. **New belief:** the
+  filters have to travel with the hop. The table's links now carry them as
+  a `back` parameter, and `event_detail` reads it only when the referrer
+  is this same event page; a referrer that is the index still wins. The
+  query is parsed and re-encoded behind a literal `/?`, so a crafted value
+  can only change the index's own query. A pasted link with `back`, a
+  reload or a sign-in round trip still gets `/` (the new `shortcut:`).
+- **Found:** the race table renders only signed in; a signed-out visitor
+  sees the locked panel, so the defect never reached that tier.
+- **Verified** by running the branch, reading the hrefs. Signed-in render
+  (minted cookie): from an index with filters, the event page, a second
+  race, then another pick all gave the same back link and the table's
+  links did not change between picks; blank values and `view=list` were
+  kept. No referrer, an outside referrer, another event page as referrer
+  and an unfiltered index all gave `/`, the last with no `back` on the
+  links. Six crafted `back` values (a `//` host, a full URL, `#`, markup,
+  CR LF, `/\`) each gave an href starting `/?`. Signed out: the filtered
+  and bare back links behave the same, and no page in the index's 60
+  events shows a race table.
+
 ## [1.9.101] — 2026-12-06
 
 ### Added — an Unsplash round can shortlist the newest events (#108)

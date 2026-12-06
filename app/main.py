@@ -450,6 +450,7 @@ def event_detail(
     event_slug: str,
     occurrence_year: str,
     race: Optional[str] = None,
+    back: Optional[str] = None,
     db: Session = Depends(get_db),
     current_user: Optional[User] = Depends(get_current_user),
 ):
@@ -483,12 +484,15 @@ def event_detail(
 
     selected = next((r for r in rows if r.race_slug == race), rows[0])
 
-    # Back to the filtered index the runner came from (W-102). Only the query is taken, behind a
-    # literal "/?", so the link cannot leave this site's index.
-    # shortcut: survives one hop (a race pick in the table reloads to "/"), upgrade if the table stops being a full navigation.
+    # Back to the filtered index the runner came from (W-102). Only the query is taken, re-encoded
+    # behind a literal "/?", so the link cannot leave this site's index. A race pick in the table
+    # makes this page its own referrer, so the table's links carry the query on as `back` (#45).
+    # shortcut: `back` counts only when the referrer is this page, so a sign-in round trip or a reload drops the filters; upgrade if those hops should keep them.
     ref = urlparse(request.headers.get("referer", ""))
-    same_index = ref.netloc == request.headers.get("host") and ref.path == "/" and ref.query
-    back_href = f"/?{ref.query}" if same_index else "/"
+    same_host = ref.netloc == request.headers.get("host")
+    carried = ref.query if same_host and ref.path == "/" else back if same_host and ref.path == request.url.path else ""
+    back_query = urlencode(parse_qsl(carried or "", keep_blank_values=True))
+    back_href = f"/?{back_query}" if back_query else "/"
 
     def _fmt_date(raw: str | None) -> str | None:
         if not raw:
@@ -628,6 +632,7 @@ def event_detail(
             "races": rows,
             "selected_race": selected,
             "back_href": back_href,
+            "back_query": back_query,
             "race_formats": race_formats,
             "any_race_formats": any_race_formats,
             "meta_description": meta_description,
