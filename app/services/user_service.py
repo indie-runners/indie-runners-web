@@ -67,6 +67,9 @@ class UserService:
                 avatar_url=userinfo.get("picture"),
                 created_at=now,
                 updated_at=now,
+                # An invite sign-up came for that crew (#110). crew_id, not source:
+                # only google_login sets it, while ?utm_source=invite is anyone's to type.
+                visibility="crews_only" if (signup or {}).get("crew_id") else "public",
                 # The link Sign in was clicked from (#53); a returning user's is dropped.
                 **{f"signup_{k}": v for k, v in (signup or {}).items() if k in SIGNUP_KEYS},
             )
