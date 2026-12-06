@@ -1,12 +1,11 @@
-# TODO: #108 — an Unsplash round can shortlist the newest events
+# TODO: #45 — the event page's back link keeps the filters across a race pick
 
 > The developer's per-ticket checklist, overwritten by the next ticket.
 
 _2026-12-06_
 
-- [x] `scripts/photo_candidates.py --recent`: order by `web.event_images.created_at`, newest first; print that date; refuse with `--by-collision`
-- [x] `.claude/skills/unsplash-round/SKILL.md` step 2 lists `--recent`
-- [x] IMAGING, FILE_TREE line, CHANGELOG
-- Measure: one run from this worktree, `--recent --limit 10`; also with `--country`, and the refusal.
-- Found: every candidate had a date on 2026-12-06, so the no-row branch (sorts last, prints `never`) did not run on data.
-- Owned path: `.claude/` needs the code owner's review as well as the PM's line.
+- [ ] `event_detail`: when the referrer is this event page, take the filters from a `back` parameter; an index referrer still wins
+- [ ] `event.html`: race-table links carry `back` when there are filters
+- [ ] Rewrite the `shortcut:` line to the new limit; ARCHITECTURE paragraph; CHANGELOG
+- Measure: back href and race-link hrefs over two race picks (must not grow), no referrer, unfiltered index, crafted `back` values; anon and signed in.
+- Unsure: whether a sign-in round trip from the event page should keep the filters (it will not; Drive-by).
