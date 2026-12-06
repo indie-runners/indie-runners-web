@@ -4,6 +4,31 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.100] — 2026-12-06
+
+### Changed — an account created from a crew invite starts as Crews only (#110)
+
+- **Wrong belief: one starting visibility suits every new account.** Every
+  new row took the column default, `public`, so a person who signed up
+  only to join a crew had their calendar open to any signed-in runner
+  until they found the setting. **New belief:** someone who arrives by
+  invite came for that crew. `UserService.get_or_create_user_from_google`
+  now stores `crews_only` on a new row when the sign-in started from a
+  valid invite link. It reads the touch's `crew_id`, which only
+  `/auth/google` sets after the token finds a crew; `source` alone is not
+  enough, because `?utm_source=invite` can be typed into any link.
+- **Cost:** invite sign-ups before this were visible more widely than
+  they likely expected. Existing accounts are not changed, and neither is
+  the column default (no migration).
+- **Verified:** on `scripts/dev.sh` serving this branch, with real Google
+  sign-ins by Paulo, each read in `/settings`: a first sign-in from an
+  invite link shows Crews only, and switching to All indie runners saves;
+  a first sign-in from the home page shows All indie runners; a returning
+  account signing in from an invite link keeps its level. Signed-in tier
+  only: the anon tier renders nothing this touches. A stub run of the
+  function, no database, also gave `public` for a touch carrying only a
+  typed `source: invite`.
+
 ## [1.9.99] — 2026-12-05
 
 ### Changed — an Unsplash round shows each event's date (#97)
