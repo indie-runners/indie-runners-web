@@ -28,7 +28,7 @@ The Cloud SQL proxy must be up (`scripts/db_proxy.sh`, port 5432).
 From the repo root, passing through what Paulo asked for:
 
 ```bash
-python scripts/photo_candidates.py [--limit N] [--country <name>] [--by-collision]
+python scripts/photo_candidates.py [--limit N] [--country <name>] [--by-collision | --recent]
 ```
 
 Show the list. For each event, propose a query, starting from the location

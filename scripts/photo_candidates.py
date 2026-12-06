@@ -26,6 +26,10 @@ finished work, not the backlog.
 Ranking is engagement first, collisions second — a tile nobody looks at
 does not get better by being unique. Pass --by-collision to invert that
 when the goal is deduplicating the grid rather than dressing the top of it.
+Pass --recent to list the events the site started showing most recently
+instead: a new event has no engagement yet, so it never reaches the top of
+the default order. "First shown" is web.event_images.created_at, the day a
+page first listed the event.
 
 Dedicated photos only pay off where the location is recognisable (the
 existing 13 are all landmarks: Brandenburg Gate, Parthenon, Big Ben...).
@@ -75,11 +79,18 @@ def main() -> int:
         help="rank by stock collision count instead of engagement.",
     )
     parser.add_argument(
+        "--recent",
+        action="store_true",
+        help="rank by when the site first showed the event, newest first.",
+    )
+    parser.add_argument(
         "--country",
         help="restrict to one country. Despite the name, event_country_code "
              "holds lowercase full names ('germany'), not ISO codes.",
     )
     args = parser.parse_args()
+    if args.recent and args.by_collision:
+        parser.error("--recent and --by-collision are two orders; pass one.")
 
     dedicated_slugs = load_dedicated_slugs()
     print(f"loaded {len(dedicated_slugs)} dedicated slugs (excluded from the list)")
@@ -143,6 +154,7 @@ def main() -> int:
                    COALESCE(g.interested_count, 0)  AS interested_count,
                    ei.terrain                       AS terrain,
                    ei.stock_filename                AS stock_filename,
+                   ei.created_at                    AS first_shown,
                    COALESCE(c.shared_by, 0)         AS shared_by
             FROM events e
             LEFT JOIN engagement g ON g.occurrence_id = e.occurrence_id
@@ -164,7 +176,14 @@ def main() -> int:
             f"{len(candidates)} candidates"
         )
 
-        if args.by_collision:
+        if args.recent:
+            # An event no page has listed yet has no row, so no date: last.
+            candidates.sort(
+                key=lambda r: (r.first_shown is not None, r.first_shown),
+                reverse=True,
+            )
+            print("ranked by first shown on the site, newest first")
+        elif args.by_collision:
             candidates.sort(
                 key=lambda r: (-r.shared_by, -r.going_count, -r.interested_count)
             )
@@ -202,6 +221,9 @@ def main() -> int:
                 f"{r.terrain or '?':<6} {r.event_slug}{tbc}"
             )
             print(f"{'':>10}  {r.name} — {location}, {r.country or '??'} · {when}")
+            if args.recent:
+                shown = f"{r.first_shown:%Y-%m-%d}" if r.first_shown else "never"
+                print(f"{'':>10}  first shown {shown}")
 
         print()
         print("terrain buckets (stock files in the manifest):")

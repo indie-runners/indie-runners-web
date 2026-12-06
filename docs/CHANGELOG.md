@@ -4,6 +4,30 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.101] — 2026-12-06
+
+### Added — an Unsplash round can shortlist the newest events (#108)
+
+- **Wrong belief: engagement and stock collisions are the only orders a
+  round needs.** A new event has no engagement yet, so it sat low in the
+  default list and kept its stock photo, though it is the one a round
+  should dress. **New belief:** recency is a third order.
+  `scripts/photo_candidates.py --recent` ranks candidates by
+  `web.event_images.created_at`, the day a page first listed the event,
+  newest first, and prints that date on a third line. It combines with
+  `--limit` and `--country`, still excludes dedicated events, and is
+  refused with `--by-collision`. The column comes from the join the
+  script already made. Step 2 of the `unsplash-round` skill lists it.
+- **Cost:** the round of 2026-12-05 needed a one-off lookup to find them.
+- **Verified:** runs from the branch against the database (full output in
+  `evidence #108`). `--recent --limit 10` printed ten candidates, dates
+  from 2026-12-03 down to 2026-11-15; over all candidates the dates never
+  rise and none is missing. `--recent --country Poland` listed only
+  Polish events, in the same order. None of the 16 events dedicated on
+  2026-12-05 appears. `--recent --by-collision` exits 2 with one message
+  line under argparse's usage. The default order prints no "first shown"
+  line. No app code changed, so neither tier was run.
+
 ## [1.9.100] — 2026-12-06
 
 ### Changed — an account created from a crew invite starts as Crews only (#110)
