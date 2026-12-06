@@ -142,7 +142,7 @@
             {% for r in races %}
               <tr class="race-table-row{% if r.race_slug == selected_race.race_slug %} race-table-row--selected{% endif %}">
                 <td>
-                  <a href="/events/{{ event.event_slug }}/{{ event.occurrence_year }}?race={{ r.race_slug }}" class="race-table-link">
+                  <a href="/events/{{ event.event_slug }}/{{ event.occurrence_year }}?race={{ r.race_slug }}{% if back_query %}&amp;back={{ back_query | urlencode }}{% endif %}" class="race-table-link">
                     {{ r.race_display_name or r.race_name }}
                   </a>
                 </td>
