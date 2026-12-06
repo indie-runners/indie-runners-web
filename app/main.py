@@ -487,7 +487,7 @@ def event_detail(
     # Back to the filtered index the runner came from (W-102). Only the query is taken, re-encoded
     # behind a literal "/?", so the link cannot leave this site's index. A race pick in the table
     # makes this page its own referrer, so the table's links carry the query on as `back` (#45).
-    # shortcut: `back` counts only when the referrer is this page, so a sign-in round trip or a reload drops the filters; upgrade if those hops should keep them.
+    # shortcut: `back` counts only when the referrer is this page, so a pasted link or any other page in between gets "/"; upgrade if another hop should keep the filters.
     ref = urlparse(request.headers.get("referer", ""))
     same_host = ref.netloc == request.headers.get("host")
     carried = ref.query if same_host and ref.path == "/" else back if same_host and ref.path == request.url.path else ""

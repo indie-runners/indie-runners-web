@@ -17,15 +17,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   a `back` parameter, and `event_detail` reads it only when the referrer
   is this same event page; a referrer that is the index still wins. The
   query is parsed and re-encoded behind a literal `/?`, so a crafted value
-  can only change the index's own query. A pasted link with `back`, a
-  reload or a sign-in round trip still gets `/` (the new `shortcut:`).
-- **Found:** the race table renders only signed in; a signed-out visitor
-  sees the locked panel, so the defect never reached that tier.
+  can only change the index's own query; a hand-typed `%20` comes back as
+  `+`. A pasted link with `back`, or any other page in between, still
+  gets `/` (the new `shortcut:`). A browser reload was not run.
+- **Found:** the race table renders only signed in (`event.html`, under
+  `{% if current_user %}`); a signed-out visitor sees the locked panel,
+  so the defect never reached that tier.
 - **Verified** by running the branch, reading the hrefs. Signed-in render
   (minted cookie): from an index with filters, the event page, a second
   race, then another pick all gave the same back link and the table's
   links did not change between picks; blank values and `view=list` were
-  kept. No referrer, an outside referrer, another event page as referrer
+  kept, and a query taken from the index's own List link came back byte
+  for byte. An index referrer beat a different `back`. No referrer, an outside referrer, another event page as referrer
   and an unfiltered index all gave `/`, the last with no `back` on the
   links. Six crafted `back` values (a `//` host, a full URL, `#`, markup,
   CR LF, `/\`) each gave an href starting `/?`. Signed out: the filtered

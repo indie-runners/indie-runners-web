@@ -9,4 +9,4 @@ _2026-12-06_
 - [x] Rewrite the `shortcut:` line to the new limit; ARCHITECTURE paragraph; CHANGELOG
 - Measure: back href and race-link hrefs over two race picks (must not grow), no referrer, unfiltered index, crafted `back` values; anon and signed in.
 - Disproved: the ticket says the race table renders in both tiers. Signed out, the page shows the locked panel and no table; told the PM in the PR.
-- Limit kept: a sign-in round trip or a reload drops the filters (Drive-by on the board).
+- Limit kept: `back` counts only with this event page as referrer. A browser reload was not run.
