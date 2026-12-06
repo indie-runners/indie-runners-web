@@ -19,7 +19,8 @@ an Idea with that Inbox (README § The other repo). An item already on
 the board is routed by changing its Inbox and leaving it Raw.
 
 An Idea is handled differently: Paulo's, and the only input that can **change direction**
-rather than add work. An idea saying the current arc is the wrong shape is
+rather than add work. One the analyst wrote on his behalf carries his
+quoted decisions as claims: confirm them with him before they change direction. An idea saying the current arc is the wrong shape is
 a `docs/PLAN.md` rewrite — say so plainly rather than shredding it into
 tickets that each miss the point. Every entry ends up ticketed (with the
 id), dropped **with a reason**, or left raw with a note on what would

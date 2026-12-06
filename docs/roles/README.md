@@ -12,6 +12,7 @@ its scope.
 | PM / gatekeeper | [pm.md](pm.md) | Opus 5, high | Issues (body, labels, closing as not planned), review comments, `.github/ISSUE_TEMPLATE/`, `docs/PLAN.md`, `exports/evidence/`; Working board items for any Inbox (status, routing, Checks), promotion |
 | Developer | [developer.md](developer.md) | Opus 5, default | code, `docs/`, `exports/evidence/`, the PR (draft, ready, merge); closes an operator ticket's Issue; Drive-by and Idea items |
 | Chief of staff | [chief-of-staff.md](chief-of-staff.md) | Opus 5, high | `docs/roles/`, `.claude/skills/` (`board.py` included), `CLAUDE.md`, Handoff items from CoS |
+| Analyst | [analyst.md](analyst.md) | Opus 5, high | Idea items, Inbox web, marked as written on Paulo's behalf |
 
 The fourth is not a peer of the other three. They do the work; it works
 on **the thing that does the work** — the briefs, the boundaries, the
@@ -19,6 +20,11 @@ handoffs. It does not review branches, prioritise, or implement. These
 briefs were **ported** from the scraper repo rather than grown here, so
 expect this seat to be busier at first: a ported brief carries assumptions
 from the repo it came from.
+
+The fifth is not a peer either. **The analyst answers one of Paulo's
+questions that no ticket covers yet** and writes the answer as an Idea,
+which the PM triages like any other. It touches no ticket, branch, brief
+or code, and changes production only on Paulo's word.
 
 ## Where things live
 
@@ -36,7 +42,7 @@ docs/FILE_TREE.md                        what lives where
 ```
 
 **A skill is how a role is opened, not what it decides.** `/audit`,
-`/triage`, `/review`, `/dev-ticket` and `/cos` each start by reading this
+`/triage`, `/review`, `/dev-ticket`, `/cos` and `/analysis` each start by reading this
 file and the role's brief, and say the brief wins where they disagree.
 `/unsplash-round` is the exception: Paulo's own command, which opens no
 role (W-115). They hold recipes and formats, never a rule of their own — a rule that
