@@ -55,21 +55,19 @@ down, the socket was up, the old recipe failed).
 start a proxy yourself**, here or in the scraper repo.
 
 Snags, all verified: `DATABASE_URL` is a SQLAlchemy URL (strip
-`+psycopg`); `psycopg` v3 is not on this machine, so use the scraper's
-interpreter and `psycopg2` (set `SCRAPER_PYTHON` from
-`exports/LOCAL.md`, this machine's paths, gitignored); `load_dotenv()`
-without a path resolves relative to the script, not the cwd, so give it
-the absolute path.
+`+psycopg`); use this repo's `.venv`, which has `psycopg` v3
+(`CLAUDE.md`); `load_dotenv()` without a path resolves relative to the
+script, not the cwd, so give it the absolute path.
 
 ```bash
-"$SCRAPER_PYTHON" -c "
+"$(git rev-parse --show-toplevel)/.venv/bin/python" -c "
 from dotenv import load_dotenv; load_dotenv('$(git rev-parse --show-toplevel)/.env')
-import os, psycopg2
-from psycopg2.extras import RealDictCursor
+import os, psycopg
+from psycopg.rows import dict_row
 dsn = os.environ['DATABASE_URL'].replace('postgresql+psycopg://', 'postgresql://')
-conn = psycopg2.connect(dsn, host='/cloudsql/indie-runners-dev-470411:europe-west10:indie-runners-db',
-                        application_name='web-auditor', cursor_factory=RealDictCursor)
-conn.set_session(readonly=True)  # the server refuses writes, not just your intent
+conn = psycopg.connect(dsn, host='/cloudsql/indie-runners-dev-470411:europe-west10:indie-runners-db',
+                       application_name='web-auditor', row_factory=dict_row)
+conn.read_only = True  # the server refuses writes, not just your intent
 cur = conn.cursor()
 cur.execute(\"SELECT count(*) AS n FROM core.v_denormalized_event_data_upcoming\")
 for row in cur.fetchall():
@@ -77,7 +75,9 @@ for row in cur.fetchall():
 conn.close()"
 ```
 
-The `host=` keyword overrides the DSN's `localhost`.
+The `host=` keyword overrides the DSN's `localhost`. This psycopg 3
+form replaced the scraper's interpreter on 2026-12-09 (new workstation)
+without a live run; if it fails, report the error, don't rework it.
 
 **Open, query, close in one command.** You draw on the same 45
 connections as the scraper's pipelines.
