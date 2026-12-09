@@ -31,7 +31,8 @@ read-only here); owns `web.*`.
   connections).
 - No test suite. Verify by running it (`bash scripts/dev.sh`), both anon
   and signed-in tiers.
-- Don't create a `.venv` — Paulo uses PyCharm's interpreter.
+- The environment is `.venv`, built with `uv venv --python 3.11` and
+  `uv pip install -r requirements.lock`. Use it; don't create another.
 - Default branch is `master`. Nothing reaches it except by a merged pull
   request (merge commits only, check `build` green, branch up to date;
   README § Boundaries). Merging does not deploy: `scripts/deploy.sh`
