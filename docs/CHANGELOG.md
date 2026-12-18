@@ -4,6 +4,34 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.103] — 2026-12-18
+
+### Added — the workstation's database proxy is a systemd user service (#120)
+
+- **Wrong belief: the socket proxy is simply up.** Both repos and the
+  audit read through `/cloudsql/<instance>`, but the proxy there was
+  started by hand in a terminal, and nothing restarted it. **Cost:** an
+  audit's whole database half did not run (AUDIT_20261209T1237 F1), and
+  three audits found it under three process ids in a week. **New
+  belief:** it is a service. `scripts/cloud-sql-proxy.service` runs the
+  same v1 binary and flags, `Restart=always` (a SIGTERM exit counts as
+  clean, so `on-failure` would leave it down) and no start limit, since
+  a user unit cannot wait for the network at boot.
+- **Credentials, named not changed.** v1 uses gcloud's active account
+  when `gcloud` is on `PATH`, else ADC; the hand-started proxy and the
+  user manager both have `/snap/bin`. If they expire, v1 fails at start
+  with `errors parsing config:` and an `oauth2:` error from the SQL Admin
+  API, exits 1, and systemd retries every 3 s, so the journal shows that
+  line repeating with a rising `restart counter`. `gcloud auth login`
+  (or `application-default login`) ends it with no restart by hand.
+  Seen with a fake credentials file on a throwaway proxy
+  (`"invalid_client"`); a real expiry, or one while it runs, was not.
+- **Verified** before the switch, on a copy of the unit with `-dir` moved
+  to a test directory, the live proxy untouched: it came up, a SIGTERM
+  was back serving in 3 s and a SIGKILL in 5 s, the stale socket file
+  replaced. That copy passes `systemd-analyze --user verify`; the file
+  itself fails it only because `~/.local/bin` has no binary yet. Boot start is not verified until a reboot.
+
 ## [1.9.102] — 2026-12-06
 
 ### Fixed — the event page's back link keeps the filters across a race pick (#45)
