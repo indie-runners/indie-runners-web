@@ -30,7 +30,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   to a test directory, the live proxy untouched: it came up, a SIGTERM
   was back serving in 3 s and a SIGKILL in 5 s, the stale socket file
   replaced. That copy passes `systemd-analyze --user verify`; the file
-  itself fails it only because `~/.local/bin` has no binary yet. Boot start is not verified until a reboot.
+  installed one passes too. **Switch-over, run once with Paulo**: lingering
+  on, the hand-started proxy stopped with no client on the socket, the
+  service started; a SIGKILL was back in 4 s, the auditor's read-only
+  recipe returned a row count through the socket (evidence #120), and
+  after `daemon-reload` and a restart it was enabled and serving. Boot
+  start is not verified until a reboot.
 
 ## [1.9.102] — 2026-12-06
 
