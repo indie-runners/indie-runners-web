@@ -1,12 +1,12 @@
-# TODO: #45 — the event page's back link keeps the filters across a race pick
+# TODO: #120 — the local database proxy runs as a service, not by hand
 
 > The developer's per-ticket checklist, overwritten by the next ticket.
 
-_2026-12-06_
+_2026-12-18_
 
-- [x] `event_detail`: when the referrer is this event page, take the filters from a `back` parameter; an index referrer still wins
-- [x] `event.html`: race-table links carry `back` when there are filters
-- [x] Rewrite the `shortcut:` line to the new limit; ARCHITECTURE paragraph; CHANGELOG
-- Measure: back href and race-link hrefs over two race picks (must not grow), no referrer, unfiltered index, crafted `back` values; anon and signed in.
-- Disproved: the ticket says the race table renders in both tiers. Signed out, the page shows the locked panel and no table; told the PM in the PR.
-- Limit kept: `back` counts only with this event page as referrer. A browser reload was not run.
+- [ ] `scripts/cloud-sql-proxy.service`: systemd user unit, v1 flags exactly `-dir=/cloudsql -instances=…`, `Restart=always`, no start limit, binary at `%h/.local/bin/`
+- [ ] `systemd-analyze --user verify`; restart and stale-socket behaviour in a throwaway `-dir` before touching `/cloudsql`
+- [ ] ARCHITECTURE § Local development (service paragraph only; TCP/`dev.sh` text is #117's), FILE_TREE, CHANGELOG
+- [ ] Switch-over with Paulo: lingering (sudo, his), install, no live socket clients, his yes to stop the hand-started proxy, start
+- Measure: `systemctl --user status` before/after a kill (to evidence #120); auditor recipe row count through the socket; which credential source the proxy names in `journalctl`.
+- Unsure: what an expired ADC looks like in the journal (reproduce in a throwaway, or say not observed); boot start is unverified until a real reboot.
