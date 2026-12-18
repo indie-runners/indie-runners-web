@@ -97,6 +97,7 @@ indie-runners-web/
 │   ├── 015_display_name_short.sql      # full names -> 'Paulo M.' on multi-token rows, re-runnable (W-090; run after the code deploys)
 │   └── 016_users_signup_source.sql     # six nullable signup_* columns on web.users, no backfill (#53; run before the code deploys)
 ├── scripts/
+│   ├── cloud-sql-proxy.service      # systemd user unit: keeps the v1 proxy up in socket mode at /cloudsql (#120); installed by copying, ARCHITECTURE § Local development
 │   ├── db_proxy.sh                  # Starts Cloud SQL Auth Proxy for local development (standalone)
 │   ├── dev.sh                       # One-command local dev: starts proxy if needed, then uvicorn --reload on :8000
 │   ├── deploy.sh                    # Builds image via Cloud Build and deploys to Cloud Run (europe-west1; image only, the service shape is indie-runners-infra/web/)
