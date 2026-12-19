@@ -4,6 +4,26 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.104] — 2026-12-19
+
+### Changed — local work uses the database socket; `.env` is rebuilt from Secret Manager (#117)
+
+- **Wrong belief: local work reaches the database.** `.env` used TCP `localhost:5432`, open only
+  while `dev.sh` ran uvicorn. **Cost:** on the new workstation every script run without the app
+  failed, and `.env` was one hand-copied file. **New belief:** local work uses production's socket
+  form through the one `/cloudsql` proxy (1.9.103); `scripts/sync_env_from_secrets.sh` writes `.env`.
+  `dev.sh` starts no proxy, so its `sleep 1` is gone (W-009's other halves stay); with no socket it
+  names the start command and exits. `db_proxy.sh` runs the socket form from any directory and
+  refuses beside a running `/cloudsql` proxy, which a second v1 one would take over (#120).
+- **Decided:** a re-run keeps `SECRET_KEY` only from a `.env` the script wrote; a hand-written one's
+  may be production's, so the first run replaces it (everyone signed out locally once).
+  `UNSPLASH_ACCESS_KEY` is kept; any other unwritten key is warned by name; no Strava keys.
+- **Verified** on a private `.env` copy in the worktree (evidence #117): `--print` wrote nothing;
+  first run kept `.env.bak` and the Google and Unsplash values, made a key, a re-run kept it; an
+  extra key was warned. Service up, nothing on 5432: `/` signed out with 60 tiles, and signed in by
+  minted cookie (render, not sign-in). App stopped: a read-only count through the app's `engine`.
+  `db_proxy.sh` refused beside the service; the no-socket message ran on a copy aimed at a missing socket.
+
 ## [1.9.103] — 2026-12-18
 
 ### Added — the workstation's database proxy is a systemd user service (#120)
