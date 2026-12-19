@@ -1,14 +1,13 @@
-# TODO: #120 — the local database proxy runs as a service, not by hand
+# TODO: #117 — local work uses the database socket, and .env is rebuilt from Secret Manager
 
 > The developer's per-ticket checklist, overwritten by the next ticket.
 
-_2026-12-18_
+_2026-12-19_
 
-- [x] `scripts/cloud-sql-proxy.service`: systemd user unit, v1 flags exactly `-dir=/cloudsql -instances=…`, `Restart=always`, no start limit, binary at `%h/.local/bin/`
-- [x] `systemd-analyze --user verify`; restart and stale-socket behaviour in a throwaway `-dir` before touching `/cloudsql`
-- [x] ARCHITECTURE § Local development (service paragraph only; TCP/`dev.sh` text is #117's), FILE_TREE, CHANGELOG
-- [x] Switch-over with Paulo: lingering (sudo, his), install, no live socket clients, his yes to stop the hand-started proxy, start
-- Measure: `systemctl --user status` before/after a kill (to evidence #120); auditor recipe row count through the socket; which credential source the proxy names in `journalctl`.
-- Unsure: what an expired ADC looks like in the journal (reproduce in a throwaway, or say not observed); boot start is unverified until a real reboot.
-- Disproved: the ticket expected `systemctl --user status` output in the PR; it carries home paths and PIDs, so it is in evidence #120.
-- Open: a real reboot; a real credential expiry, or one mid-run.
+- [ ] `scripts/sync_env_from_secrets.sh`: DATABASE_URL and Google ID/secret from secrets; redirect URI and DEBUG=true as config; SECRET_KEY made locally; `--print`; `.env.bak`; no Strava
+- [ ] Re-run keeps the local SECRET_KEY only from a generated `.env` (a hand-copied key may be production's); UNSPLASH_ACCESS_KEY kept; any other dropped key warned by name
+- [ ] `dev.sh`: no TCP proxy; no socket → message naming the start command, before uvicorn; never stops a proxy
+- [ ] `db_proxy.sh`: socket form, binary to repo root from any cwd, refuses beside a running `/cloudsql` proxy (v1 takes the socket, #120)
+- [ ] `.env.example`, ARCHITECTURE § Local development, FILE_TREE, CHANGELOG; #120's `/cloudsql` sentences true as written
+- Measure: `--print` vs the file; with the service up and nothing on 5432, `/` anon and a real Google sign-in; growth_numbers.py with no app; dev.sh with the service stopped (Paulo's yes: it is shared).
+- Unsure: the first real write over Paulo's only `.env` — back it up and ask first.
