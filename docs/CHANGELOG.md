@@ -4,6 +4,41 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.104] — 2026-12-19
+
+### Changed — local work uses the database socket; `.env` is rebuilt from Secret Manager (#117)
+
+- **Wrong belief: local work reaches the database.** `.env` pointed at TCP
+  `localhost:5432`, which only `dev.sh` opened, and only while uvicorn ran;
+  the old machine likely had a TCP proxy left up, which hid it. **Cost:** on
+  the new workstation every script run without the app (growth numbers,
+  backfills, an Unsplash round) failed, and `.env` existed in one
+  hand-copied file. **New belief:** local work uses production's socket
+  form through the one `/cloudsql` proxy (1.9.103), and `.env` is a cache.
+  `scripts/sync_env_from_secrets.sh` writes it from the secrets as stored.
+  `dev.sh` starts no proxy, so its fixed `sleep 1` before the TCP bind is
+  gone (W-009's other halves stay); with no socket it names
+  `systemctl --user start cloud-sql-proxy` and exits before uvicorn.
+  `db_proxy.sh` runs the socket form, downloads to the repo root from any
+  directory, and refuses while a proxy serves `/cloudsql`, since a second
+  v1 proxy takes the socket (#120).
+- **Decided:** a re-run keeps `SECRET_KEY` only from a `.env` the script
+  wrote; a hand-written one's key may be production's, so the first run
+  replaces it and signs everyone out locally once. `UNSPLASH_ACCESS_KEY`,
+  which no secret holds, is kept; any other key not written is named in a
+  warning. No Strava keys: `Settings` refuses undeclared ones.
+- **Verified** on a private copy of `.env` in the worktree (Paulo's file
+  untouched): `--print` wrote nothing; the first run kept `.env.bak`,
+  made a new key, kept the Google ID, secret and Unsplash key unchanged; a
+  re-run kept the key; an extra key drew its warning. With the service up
+  and nothing on 5432, `dev.sh` from the worktree (`/proc/<pid>/cwd`)
+  served `/` signed out with 60 tiles, and signed in by minted cookie
+  (render, not sign-in) with Crews, Profile and Settings and no sign-in
+  button. With the app stopped, a read-only count through the app's
+  `engine` returned rows (evidence #117). `db_proxy.sh` refused beside the
+  service. The no-socket message ran on a copy of `dev.sh` pointed at a
+  missing socket, the service not stopped.
+
 ## [1.9.103] — 2026-12-18
 
 ### Added — the workstation's database proxy is a systemd user service (#120)

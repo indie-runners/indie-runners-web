@@ -1,54 +1,23 @@
 #!/bin/bash
-# Start the Cloud SQL Auth Proxy (if not already running) and launch the app.
+# Launch the app locally on :8000. The database is reached through the
+# Cloud SQL proxy's socket under /cloudsql, shared with the scraper repo and
+# kept up by scripts/cloud-sql-proxy.service (#117, #120). This script never
+# starts or stops that proxy.
 # Usage: bash scripts/dev.sh
 
 set -e
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-INSTANCE="indie-runners-dev-470411:europe-west10:indie-runners-db"
-PORT=5432
-PROXY_BIN="$ROOT_DIR/cloud-sql-proxy"
-
-# Download proxy binary if missing
-if [ ! -f "$PROXY_BIN" ]; then
-    echo "Downloading Cloud SQL Auth Proxy..."
-    wget https://dl.google.com/cloudsql/cloud_sql_proxy.linux.amd64 -O "$PROXY_BIN"
-    chmod +x "$PROXY_BIN"
+SOCKET="/cloudsql/indie-runners-dev-470411:europe-west10:indie-runners-db/.s.PGSQL.5432"
+if [ ! -S "$SOCKET" ]; then
+    echo "No Cloud SQL proxy socket at $SOCKET." >&2
+    echo "Start it:  systemctl --user start cloud-sql-proxy" >&2
+    echo "  (not installed: bash scripts/db_proxy.sh; ARCHITECTURE.md § Local development)" >&2
+    exit 1
 fi
-
-# Check gcloud auth
-if ! gcloud auth application-default print-access-token &>/dev/null; then
-    echo "Not authenticated. Running gcloud auth..."
-    gcloud auth application-default login
-fi
-
-# Start proxy only if nothing is already listening on the port
-if lsof -ti tcp:"$PORT" &>/dev/null; then
-    echo "Port $PORT already in use — assuming proxy is running, skipping."
-    PROXY_STARTED=false
-else
-    echo "Starting Cloud SQL Auth Proxy on port $PORT..."
-    "$PROXY_BIN" -instances="$INSTANCE=tcp:$PORT" &
-    PROXY_PID=$!
-    PROXY_STARTED=true
-    # Give it a moment to bind
-    sleep 1
-fi
-
-# Shut down the proxy we started when the script exits
-cleanup() {
-    if [ "$PROXY_STARTED" = true ] && kill -0 "$PROXY_PID" 2>/dev/null; then
-        echo ""
-        echo "Stopping Cloud SQL Auth Proxy (pid $PROXY_PID)..."
-        kill "$PROXY_PID"
-    fi
-}
-trap cleanup EXIT INT TERM
 
 echo "Starting uvicorn on http://localhost:8000 ..."
 echo ""
-uvicorn app.main:app --reload --port 8000
+exec uvicorn app.main:app --reload --port 8000
