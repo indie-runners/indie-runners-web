@@ -527,22 +527,14 @@ When adding links on a dark-background surface, always use `--link-on-dark` rath
 
 ## Local development
 
-**Local work uses production's socket form (1.9.104, #117).** `.env` is rebuilt, not written by hand:
-
-```bash
-bash scripts/sync_env_from_secrets.sh     # --print to see it and write nothing
-bash scripts/dev.sh                       # uvicorn --reload on http://localhost:8000
-```
-
-The script copies `DATABASE_URL` (`?host=/cloudsql/<instance>`) and the Google client ID and
-secret from Secret Manager, and writes `DEBUG=true` and the localhost redirect as plain config
-(without `DEBUG`, the session cookie is https-only and an http sign-in loses it). `SECRET_KEY` is
-never production's: it is made on the machine and kept on a re-run of a generated `.env`.
-`UNSPLASH_ACCESS_KEY` is carried over; any other key it does not write is named in a warning.
-The old file is kept as `.env.bak`. The app, scripts and the audit then all read through the
-one socket proxy below, whether or not the app runs. `dev.sh` starts no proxy: with no socket it
-names the start command and exits before uvicorn. `bash scripts/db_proxy.sh` runs a socket proxy
-in the foreground for a machine without the service, and refuses while one already serves `/cloudsql`.
+**Local work uses production's socket form (1.9.104, #117).** `bash scripts/sync_env_from_secrets.sh`
+(`--print` writes nothing) rebuilds `.env`: `DATABASE_URL` and the Google client from Secret
+Manager; `DEBUG=true` (else the cookie is https-only and an http sign-in loses it) and the
+localhost redirect as config; `SECRET_KEY` made on the machine, never production's, kept on a
+re-run; `UNSPLASH_ACCESS_KEY` carried over; old file as `.env.bak`. The app, scripts and the audit
+all read through the socket proxy below. `bash scripts/dev.sh` (uvicorn `--reload` on :8000) starts
+no proxy; with no socket it names the start command. `scripts/db_proxy.sh` is a foreground socket
+proxy for a machine without the service.
 
 The active gcloud account must have the `cloudsql.client` role on the project (`paulo@indierunners.co`).
 
