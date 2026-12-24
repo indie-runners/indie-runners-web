@@ -43,16 +43,22 @@ a second failure, or any change to the recipe, is the finding.
 
 ### The database
 
-**Connect through the scraper's proxy socket, not this repo's TCP port.**
+**Connect through the workstation's proxy socket, not this repo's TCP port.**
 This repo's `.env` points at `localhost:5432`, which only exists while
-someone runs `scripts/dev.sh` here. The proxy that is normally up on this
-machine is the scraper's, in socket mode at `/cloudsql/...`, and the
-same credentials work through it (AUDIT_20261021T0828 F10: 5432 was
-down, the socket was up, the old recipe failed).
+someone runs `scripts/dev.sh` here. The proxy that is normally up is
+this repo's systemd user service `cloud-sql-proxy` (#120, ARCHITECTURE
+§ Local development), in socket mode at `/cloudsql/...`, and the same
+credentials work through it (AUDIT_20261021T0828 F10: 5432 was down,
+the socket was up, the old recipe failed).
 
 **Check the process first:** `pgrep -af cloud-sql-proxy` must show
-`-dir=/cloudsql`. None → that is a finding; say so and stop. **Do not
-start a proxy yourself**, here or in the scraper repo.
+`-dir=/cloudsql`. None, or a pid that changed since the last sweep →
+read `systemctl --user status cloud-sql-proxy` and `journalctl --user
+-u cloud-sql-proxy -n 50`, and put what they say in the finding; an
+`errors parsing config: … oauth2:` loop means gcloud's credentials
+expired. No proxy → say so and stop. **Read only: never start, restart
+or enable a proxy**, as a service or by hand, here or in the scraper repo
+(Paulo, 2026-12-24).
 
 Snags, all verified: `DATABASE_URL` is a SQLAlchemy URL (strip
 `+psycopg`); use this repo's `.venv`, which has `psycopg` v3
