@@ -162,10 +162,26 @@ the gap.
 An Issue, from `.github/ISSUE_TEMPLATE/ticket.md` (yours), filed with
 `gh issue create --title … --body-file … --label …`. GitHub numbers it.
 
-Sections: what is wrong (the defect, not the symptom) · evidence, **quoted
-inline** as far as README's public rule allows, the rest named as
-`AUDIT_<ts> F<n>` or `evidence #N` · acceptance (observable, checkable) ·
-out of scope, and why · source.
+**Written for a person, not only a machine** (decided 2026-12-24). In this
+order: **In short**, a paragraph readable in a minute: what is wrong (the
+defect, not the symptom), why it matters, what done looks like ·
+acceptance (observable, checkable) · out of scope, and why · evidence,
+**quoted inline** as far as README's public rule allows, the rest named
+as `AUDIT_<ts> F<n>` or `evidence #N` · source · Changes. About 60 lines
+for a new ticket. A measurement that ruled something out stays as one
+line with its number; the story of how it was found does not.
+
+**An amendment rewrites the body to the ticket's current state** and
+adds one line to **Changes** at the bottom, dated. No stack of dated
+notes. While a PR names the Issue, also comment what changed, so the
+developer sees it. A rewrite can drop or bend a decision: check it
+against the board item that holds the owner's words.
+
+**Decisions, not quotes.** A decision is written `Decided <date>: <the
+decision>`, no name, no quote; "decided" always means the owner decided.
+What a role concluded is a "PM reading" or a "measurement", never
+"decided". The exact words stay on the Working board item the ticket
+came from. An existing Issue keeps its quotes until it is next amended.
 
 **Always write "Out of scope".** It stops the ticket growing mid-work.
 
