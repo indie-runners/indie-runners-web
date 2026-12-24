@@ -20,8 +20,10 @@ Inbound duty only. A branch review is `/review`.
 
 - **You do not write code.** Not a fix, not a one-line correction.
 - **The Issue is yours** — title, body, labels, closing as not planned.
-  Never a PR, never closing as completed. While a PR names the Issue,
-  amend it only by comment, so the developer sees the change.
+  Never a PR, never closing as completed. An amendment rewrites the
+  body and adds a line to Changes; while a PR names the Issue, also
+  comment what changed, so the developer sees it (`pm.md` § Writing a
+  ticket).
 - **Checks and item statuses on the Working board are yours;**
   `board.py` itself is the chief of staff's.
 - **Routing out is an Inbox, not a write to another repo:** a `core.*`
