@@ -57,7 +57,8 @@ read `systemctl --user status cloud-sql-proxy` and `journalctl --user
 -u cloud-sql-proxy -n 50`, and put what they say in the finding; an
 `errors parsing config: … oauth2:` loop means gcloud's credentials
 expired. No proxy → say so and stop. **Read only: never start, restart
-or enable a proxy**, as a service or by hand, here or in the scraper repo.
+or enable a proxy**, as a service or by hand, here or in the scraper repo
+(Paulo, 2026-12-24).
 
 Snags, all verified: `DATABASE_URL` is a SQLAlchemy URL (strip
 `+psycopg`); use this repo's `.venv`, which has `psycopg` v3

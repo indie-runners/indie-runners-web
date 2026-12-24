@@ -162,7 +162,7 @@ the gap.
 An Issue, from `.github/ISSUE_TEMPLATE/ticket.md` (yours), filed with
 `gh issue create --title … --body-file … --label …`. GitHub numbers it.
 
-**Written for a person, not only a machine** (decided 2026-12-24). In this
+**Written for a person, not only a machine** (Paulo, 2026-12-24). In this
 order: **In short**, a paragraph readable in a minute: what is wrong (the
 defect, not the symptom), why it matters, what done looks like ·
 acceptance (observable, checkable) · out of scope, and why · evidence,

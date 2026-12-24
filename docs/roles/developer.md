@@ -151,7 +151,7 @@ claims to what you actually verified.
 **FILE_TREE** — in the same diff that adds, moves or removes a file, not
 later.
 
-**Decisions, not quotes**, in all of these and the PR (decided
+**Decisions, not quotes**, in all of these and the PR (Paulo,
 2026-12-24): `Decided <date>: <the decision>`, no name, no quote; what
 you concluded is a measurement or a reading, never "decided". The exact
 words stay on the Working board item. Old entries keep theirs.
