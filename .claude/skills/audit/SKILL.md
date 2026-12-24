@@ -33,7 +33,8 @@ hold the line the brief draws, not the harness:
   or infra repo.** A wrong or stale routed check is a finding; a `core.*`
   or infra defect is a paste-ready entry in your report, which the PM
   carries.
-- **Do not start a proxy.** No `-dir=/cloudsql` proxy → finding, stop.
+- **Do not start, restart or enable a proxy.** No `-dir=/cloudsql` proxy →
+  read its service status and log (`auditor.md` § The database), finding, stop.
 
 ## 1. Before any query
 

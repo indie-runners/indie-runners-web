@@ -33,6 +33,8 @@ read-only here); owns `web.*`.
   and signed-in tiers.
 - The environment is `.venv`, built with `uv venv --python 3.11` and
   `uv pip install -r requirements.lock`. Use it; don't create another.
+- Once per clone: `git config core.hooksPath .githooks`, the private-term
+  hook (`docs/ARCHITECTURE.md`, W-111). A new machine starts without it.
 - Default branch is `master`. Nothing reaches it except by a merged pull
   request (merge commits only, check `build` green, branch up to date;
   README § Boundaries). Merging does not deploy: `scripts/deploy.sh`

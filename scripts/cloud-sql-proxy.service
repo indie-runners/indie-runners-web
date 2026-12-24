@@ -1,0 +1,16 @@
+# Keeps the Cloud SQL Auth Proxy (v1) up on the workstation, in socket mode at
+# /cloudsql/<instance>, the path the audit and dev.sh read (#120).
+# Install steps: docs/ARCHITECTURE.md § Local development.
+[Unit]
+Description=Cloud SQL Auth Proxy (v1), socket mode under /cloudsql
+# No start limit: a user unit cannot wait for the network, so early boot failures just retry.
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=%h/.local/bin/cloud-sql-proxy -dir=/cloudsql -instances=indie-runners-dev-470411:europe-west10:indie-runners-db
+# always, not on-failure: systemd counts a SIGTERM exit as clean and would not restart it.
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

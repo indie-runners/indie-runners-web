@@ -537,6 +537,28 @@ This starts the proxy (skipping it if port 5432 is already in use) and then laun
 
 The active gcloud account must have the `cloudsql.client` role on the project (`paulo@indierunners.co`).
 
+**The workstation's socket proxy is a systemd user service (1.9.103, #120).** The audit and
+both repos read the database through `/cloudsql/<instance>`. A proxy started by hand there
+stopped with its terminal, a crash or a reboot. `scripts/cloud-sql-proxy.service` runs the same
+v1 binary with the same flags (`-dir=/cloudsql -instances=…`, which the auditor's `pgrep` check
+looks for), `Restart=always` after 3 s and no start limit. It authenticates as the hand-started
+one did: v1 uses gcloud's active account when `gcloud` is on `PATH` (`/snap/bin` is on the user
+manager's), else Application Default Credentials. One-time install, from the main checkout:
+
+```bash
+sudo loginctl enable-linger "$USER"     # Paulo's: start the user manager at boot, nobody logged in
+install -D -m755 cloud-sql-proxy ~/.local/bin/cloud-sql-proxy
+install -D -m644 scripts/cloud-sql-proxy.service ~/.config/systemd/user/cloud-sql-proxy.service
+systemctl --user daemon-reload && systemctl --user enable cloud-sql-proxy
+pgrep -af cloud-sql-proxy               # stop a hand-started one first, with no DB session in either repo
+systemctl --user start cloud-sql-proxy
+```
+
+Never start it beside a hand-started proxy on `/cloudsql`: v1 replaces an existing socket file
+when it starts, so the second one silently takes the socket. A copy of the file, not a `link`,
+so it survives the checkout moving; re-run the `install` line after changing it.
+`journalctl --user -u cloud-sql-proxy` is its log; `Ready for new connections` means the socket is up.
+
 The `DATABASE_URL` in `.env` uses the `postgresql+psycopg://` driver prefix required by SQLAlchemy 2.x with psycopg 3. The plain `postgresql://` prefix (used by psycopg 2 and psql) does not work with this setup.
 
 **Private-term hook (W-111).** Once per clone, run `git config core.hooksPath .githooks`
