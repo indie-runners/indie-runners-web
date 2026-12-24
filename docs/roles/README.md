@@ -130,11 +130,12 @@ a convention, since GitHub lets either edit both.
   - **Behind `master`**, whoever opened the PR runs `git fetch origin &&
     git merge origin/master && git push`, then waits for `build`. Merge,
     not rebase: rebased commits are not the ones the PM read.
-- **Tracked files, Issues, PR bodies and comments are public, in all
-  three repos.** Never write into a tracked file: real user names, crew names or slugs, user IDs tied to
+- **Tracked files, commit messages, branch names, Issues, PR titles,
+  bodies and comments are public, in all three repos.** Never write into
+  any of them: real user names, crew names or slugs, user IDs tied to
   privacy settings, user/signup/traffic counts, visitor logs or search
   terms, pasted IAM policy or registry output, descriptions of unfixed
-  privilege weaknesses, local machine paths, or any line tying a
+  privilege weaknesses, local machine paths or machine names, or any line tying a
   person's email to an admin/Owner role. GCP project ID, Cloud SQL name,
   bucket and service account names are public on purpose and may stay,
   and so does `core.*` race data. The tracked file says what was checked
