@@ -20,9 +20,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `UNSPLASH_ACCESS_KEY` is kept; any other unwritten key is warned by name; no Strava keys.
 - **Verified** on a private `.env` copy in the worktree (evidence #117): `--print` wrote nothing;
   first run kept `.env.bak` and the Google and Unsplash values, made a key, a re-run kept it; an
-  extra key was warned. Service up, nothing on 5432: `/` signed out with 60 tiles, and signed in by
-  minted cookie; a real Google sign-in completed 2026-12-26 (from another machine over an SSH tunnel to `localhost:8000`). App stopped: a read-only count through the app's `engine`.
-  `db_proxy.sh` refused beside the service; the no-socket message ran on a copy aimed at a missing socket.
+  extra key was warned. Service up, nothing on 5432: `/` signed out with 60 tiles; signed in by
+  minted cookie and by a real Google sign-in (2026-12-26, SSH tunnel to `localhost:8000`). App
+  stopped: a read-only count through the app's `engine`. `db_proxy.sh` refused beside the service.
+  The no-socket message ran on a copy aimed at a missing socket. Decided 2026-12-26: that stands
+  in for stopping the shared proxy.
+- **After merging, run `scripts/sync_env_from_secrets.sh` once in the main checkout.** A hand-written
+  `.env` on TCP `localhost:5432` no longer connects, since `dev.sh` opens no port; worktrees that
+  link that `.env` follow it.
 
 ## [1.9.103] — 2026-12-18
 
