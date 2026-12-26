@@ -15,7 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `dev.sh` starts no proxy, so its `sleep 1` is gone (W-009's other halves stay); with no socket it
   names the start command and exits. `db_proxy.sh` runs the socket form from any directory and
   refuses beside a running `/cloudsql` proxy, which a second v1 one would take over (#120).
-- **Decided:** a re-run keeps `SECRET_KEY` only from a `.env` the script wrote; a hand-written one's
+- **Decided 2026-12-19:** a re-run keeps `SECRET_KEY` only from a `.env` the script wrote; a hand-written one's
   may be production's, so the first run replaces it (everyone signed out locally once).
   `UNSPLASH_ACCESS_KEY` is kept; any other unwritten key is warned by name; no Strava keys.
 - **Verified** on a private `.env` copy in the worktree (evidence #117): `--print` wrote nothing;
