@@ -527,13 +527,14 @@ When adding links on a dark-background surface, always use `--link-on-dark` rath
 
 ## Local development
 
-The Cloud SQL Auth Proxy (v1) is used to tunnel a TCP connection to the Cloud SQL instance on `localhost:5432`. The easiest way to start everything is:
-
-```bash
-bash scripts/dev.sh
-```
-
-This starts the proxy (skipping it if port 5432 is already in use) and then launches `uvicorn app.main:app --reload` on `http://localhost:8000`. Ctrl+C stops both. If you need the proxy standalone (e.g. to run psql), use `bash scripts/db_proxy.sh` instead.
+**Local work uses production's socket form (1.9.104, #117).** `bash scripts/sync_env_from_secrets.sh`
+(`--print` writes nothing) rebuilds `.env`: `DATABASE_URL` and the Google client from Secret
+Manager; `DEBUG=true` (else the cookie is https-only and an http sign-in loses it) and the
+localhost redirect as config; `SECRET_KEY` made on the machine, never production's, kept on a
+re-run; `UNSPLASH_ACCESS_KEY` carried over; old file as `.env.bak`. The app, scripts and the audit
+all read through the socket proxy below. `bash scripts/dev.sh` (uvicorn `--reload` on :8000) starts
+no proxy; with no socket it names the start command. `scripts/db_proxy.sh` is a foreground socket
+proxy for a machine without the service.
 
 The active gcloud account must have the `cloudsql.client` role on the project (`paulo@indierunners.co`).
 

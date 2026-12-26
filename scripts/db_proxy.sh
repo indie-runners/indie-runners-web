@@ -1,34 +1,31 @@
 #!/bin/bash
-# Starts the Cloud SQL Auth Proxy for local development.
-# Run this in a separate terminal before starting the app.
+# Runs the Cloud SQL Auth Proxy (v1) in the foreground, socket mode under
+# /cloudsql, for a machine without scripts/cloud-sql-proxy.service. Ctrl+C stops it.
+# Usage: bash scripts/db_proxy.sh   (from any directory)
 
 set -e
 
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 INSTANCE="indie-runners-dev-470411:europe-west10:indie-runners-db"
-PORT=5432
+PROXY_BIN="$ROOT_DIR/cloud-sql-proxy"
 
-if [ ! -f "cloud-sql-proxy" ]; then
-    echo "Downloading Cloud SQL Auth Proxy..."
-    wget https://dl.google.com/cloudsql/cloud_sql_proxy.linux.amd64 -O cloud-sql-proxy
-    chmod +x cloud-sql-proxy
-    echo "Downloaded cloud-sql-proxy"
-else
-    echo "cloud-sql-proxy already exists"
+# A second v1 proxy on /cloudsql silently takes the socket from the first (#120).
+if pgrep -af cloud-sql-proxy | grep -q -- '-dir=/cloudsql'; then
+    echo "A proxy is already serving /cloudsql:" >&2
+    pgrep -af cloud-sql-proxy | grep -- '-dir=/cloudsql' >&2
+    exit 1
 fi
 
-echo "Checking gcloud authentication..."
-if gcloud auth application-default print-access-token &>/dev/null; then
-    echo "Already authenticated with gcloud"
-else
-    echo "Not authenticated. Running gcloud auth..."
-    gcloud auth application-default login
+if [ ! -f "$PROXY_BIN" ]; then
+    echo "Downloading Cloud SQL Auth Proxy to $PROXY_BIN ..."
+    wget https://dl.google.com/cloudsql/cloud_sql_proxy.linux.amd64 -O "$PROXY_BIN"
+    chmod +x "$PROXY_BIN"
 fi
 
-echo ""
-echo "Starting proxy on port $PORT for instance: $INSTANCE"
-echo "Make sure your .env DATABASE_URL points to localhost:"
-echo "  DATABASE_URL=postgresql+psycopg://postgres:PASSWORD@localhost:$PORT/postgres"
-echo ""
-echo "Starting proxy now (Ctrl+C to stop)..."
-echo ""
-./cloud-sql-proxy -instances="$INSTANCE=tcp:$PORT"
+if [ ! -w /cloudsql ]; then
+    echo "/cloudsql must exist and be yours: sudo install -d -o \"\$USER\" /cloudsql" >&2
+    exit 1
+fi
+
+echo "Starting proxy on /cloudsql/$INSTANCE (Ctrl+C to stop)..."
+exec "$PROXY_BIN" -dir=/cloudsql -instances="$INSTANCE"
