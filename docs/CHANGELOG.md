@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Verified** on a private `.env` copy in the worktree (evidence #117): `--print` wrote nothing;
   first run kept `.env.bak` and the Google and Unsplash values, made a key, a re-run kept it; an
   extra key was warned. Service up, nothing on 5432: `/` signed out with 60 tiles, and signed in by
-  minted cookie (render, not sign-in). App stopped: a read-only count through the app's `engine`.
+  minted cookie; a real Google sign-in completed 2026-12-26 (from another machine over an SSH tunnel to `localhost:8000`). App stopped: a read-only count through the app's `engine`.
   `db_proxy.sh` refused beside the service; the no-socket message ran on a copy aimed at a missing socket.
 
 ## [1.9.103] — 2026-12-18
