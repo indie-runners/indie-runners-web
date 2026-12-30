@@ -43,6 +43,7 @@ from app.services.attendance_service import AttendanceService, is_locked
 from app.services.crew_service import CrewService
 from app.services.profile_service import ProfileService
 from app.services.settings_service import SettingsService
+from app.services.email_service import read_unsubscribe_token
 from app.services.event_image_service import EventImageService
 from app.imaging.dedicated_index import load_dedicated_slugs
 from app.imaging.resolver import resolve_tile_image
@@ -772,6 +773,52 @@ def settings_update(
     return RedirectResponse("/settings?saved=1", status_code=303)
 
 
+@app.post("/settings/email")
+def settings_email_update(
+    # An unticked checkbox is not in the form at all.
+    email_enabled: Optional[str] = Form(None),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_required_user),
+):
+    SettingsService(db).update_email_enabled(current_user.id, email_enabled is not None)
+    return RedirectResponse("/settings?saved=1", status_code=303)
+
+
+# The token decides whose email it is, never the session. GET changes nothing:
+# mail scanners follow links.
+@app.api_route("/unsubscribe/{token}", methods=["GET", "HEAD"])
+def unsubscribe_page(
+    request: Request,
+    token: str,
+    current_user: Optional[User] = Depends(get_current_user),
+):
+    valid = read_unsubscribe_token(token) is not None
+    return templates.TemplateResponse(
+        request,
+        "unsubscribe.html",
+        {"current_user": current_user, "state": "confirm" if valid else "invalid"},
+        status_code=200 if valid else 400,
+    )
+
+
+# The page's button and a mail app's one-click POST (RFC 8058) both land here.
+@app.post("/unsubscribe/{token}")
+def unsubscribe(
+    request: Request,
+    token: str,
+    db: Session = Depends(get_db),
+    current_user: Optional[User] = Depends(get_current_user),
+):
+    user_id = read_unsubscribe_token(token)
+    done = user_id is not None and SettingsService(db).update_email_enabled(user_id, False)
+    return templates.TemplateResponse(
+        request,
+        "unsubscribe.html",
+        {"current_user": current_user, "state": "done" if done else "invalid"},
+        status_code=200 if done else 400,
+    )
+
+
 @app.post("/settings/delete-account")
 def settings_delete_account(
     request: Request,
@@ -1036,6 +1083,7 @@ def robots():
         "Disallow: /settings\n"
         "Disallow: /profile\n"
         "Disallow: /crews\n"
+        "Disallow: /unsubscribe\n"
         "Disallow: /auth/\n"
         f"Sitemap: https://{_CANONICAL_HOST}/sitemap.xml\n"
     )
