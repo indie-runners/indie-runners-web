@@ -22,7 +22,9 @@ _templates = Environment(
 def send_email(template_name: str, context: dict, to: str) -> None:
     """Render templates/email/<template_name>, which must `set subject`, and send it to one address.
 
-    Raises on any failure and never retries: after a timeout the email may still have gone out.
+    Raises when Brevo refuses the request or cannot be reached, and never retries: after a timeout
+    the email may still have gone out. A 201 is acceptance, not delivery: bounces and Brevo's own
+    block list are not seen here.
     """
     if not settings.brevo_api_key:
         raise RuntimeError("BREVO_API_KEY is not set: cannot send email")

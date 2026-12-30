@@ -263,10 +263,12 @@ Business logic lives in focused service classes, one per domain:
 **Brevo sends it (decided 2026-12-30, #125).** Compared with Scaleway Transactional Email on the ticket: both are EU companies and free or near free at our volume. Scaleway's terms exclude marketing email, which a recurring crew email that is on by default could be judged to be; Brevo carries both kinds. It is one HTTPS `POST` through `httpx`, no SDK. Templates stay in this repo and no Brevo template or contact list is used, so changing provider means `send_email`, the key and the DNS records.
 
 - **A template sets its own subject** (`{% set subject = … %}`). The Jinja environment is separate from the site's: `StrictUndefined`, so a missing variable raises instead of sending a gap.
-- **Every failure raises and nothing retries.** After a timeout the email may still have gone out. The log line carries the status only, since Brevo's error body can quote the address.
-- **DNS is at WordPress.com, edited by hand**, not in the infra repo's code: a `brevo-code` TXT, DKIM CNAMEs `brevo1._domainkey` and `brevo2._domainkey`, and `_dmarc` at `p=none`. No SPF record of ours: the bounce address is on Brevo's domain, so SPF passes for that domain, and DMARC alignment rests on DKIM alone.
-- **The API key expires 2027-12-30, or after 90 days unused** as Brevo's form showed it. Its one permission is transactional email. A lapsed key fails like a wrong one, `401`.
-- **Open:** Gmail shows an Unsubscribe button this app did not add. It has to be reconciled with our own opt-out before any email to a user.
+- **A refused request raises, and nothing retries.** Tested: no key, a rejected key (`401`), a server error, a timeout, a missing template variable. After a timeout the email may still have gone out. The log line carries the status only, since Brevo's error body can quote the address.
+- **Accepted is not delivered.** `201` means Brevo took the email. A bounce, or an address on Brevo's own block list (its Unsubscribe, below), returns no error here and is not handled.
+- **The sender is `paulo@indierunners.co`**, the contact address the site already publishes, so replies reach the operator. DKIM signs the domain, so changing the local part needs no DNS change.
+- **DNS is at WordPress.com, edited by hand**, not in the infra repo's code: a `brevo-code` TXT, DKIM CNAMEs `brevo1._domainkey` and `brevo2._domainkey`, and `_dmarc` at `p=none`. No SPF record of ours: the bounce address is on Brevo's domain, so SPF passes for that domain, and DMARC alignment rests on DKIM alone. Observed in the direct test email's raw headers: `dkim=pass` for `indierunners.co`, `spf=pass` for Brevo's bounce domain, `dmarc=pass`.
+- **The API key expires 2027-12-30, or after 90 days unused** as Brevo's form showed it. Its one permission is transactional email. A lapsed key probably fails like a wrong one (`401`); not observed.
+- **What Brevo adds to every email, observed in the test email:** links rewritten through a Brevo tracking redirect, a hidden open-tracking pixel, and its own one-click `List-Unsubscribe` (Gmail's Unsubscribe button). None is in our template. The unsubscribe has to be reconciled with our own opt-out, and tracking settled for the privacy page, before any email to a user.
 
 ## Session management
 

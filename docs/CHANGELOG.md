@@ -20,13 +20,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   second send, approved, straight to the operator's Gmail.
 - **Verified, real sends (2, both to the operator):** Brevo answered `201`; both reached the inbox,
   with no provider branding on the one viewed in full. Gmail's security details on the direct one:
-  "Mailed by" Brevo's domain (SPF) and "Signed by: indierunners.co" (DKIM). Those are Gmail's own
-  labels; the raw `spf=pass` / `dkim=pass` header lines were not read.
+  "Mailed by" Brevo's domain and "Signed by: indierunners.co". Its raw headers: `dkim=pass` for
+  `indierunners.co`, `spf=pass` for Brevo's bounce domain, `dmarc=pass`.
+- **Found in the same headers and body:** Brevo rewrites links through its tracking redirect, adds a
+  hidden open pixel and its own one-click `List-Unsubscribe`. Recorded in ARCHITECTURE § Email.
 - **Verified, no send:** no key raises before any request; a bogus key got a real `401`; a simulated
   `500` and timeout each raised after one attempt; a missing variable raised and sent nothing; HTML
   in a value is escaped in the body, not in the subject. With no key the app starts and `/` renders
   60 tiles, signed out and signed in (minted cookie). `sync_env_from_secrets.sh --print` lists the key.
-- **Not checked:** whether Brevo rewrites links to count clicks, and its data region.
+- **Not checked:** Brevo's data region, what an expired key returns, and delivery: `send_email`
+  raises only when Brevo refuses a request, so a bounce or a blocked address goes unseen.
 - **After merging, run `scripts/sync_env_from_secrets.sh` in the main checkout.** Not before:
   `Settings` refuses a key it does not declare, so an older checkout would not start.
 
