@@ -4,13 +4,12 @@
 
 _2026-12-30_
 
-- [ ] Migration 017: one boolean on `web.users`, on by default (file only; the apply waits for a yes)
-- [ ] Settings: the switch, saved across a reload
-- [ ] `/unsubscribe/<token>`: GET shows one button and changes nothing; POST (button or one-click) turns email off; bad token changes nothing
-- [ ] Email base template with the link in the footer; `send_email` sends our `List-Unsubscribe` headers
-- [ ] Test email to the operator: raw headers show only our URL, links are direct, no pixel
-- [ ] Privacy page: email section, Brevo's data location from its own terms, date
-- [ ] ARCHITECTURE § Email, CHANGELOG with version bump, FILE_TREE
-- Unsure: whether Brevo's plan lets our header replace its own. Its API reference says "standard email headers are not supported"
-- Unsure: whether tracking can be turned off. Brevo's forum says on request, Enterprise plans only; the free setting is "anonymous"
-- If the header cannot be replaced: stop and say so on #130
+- [x] Migration 017: one boolean on `web.users`, on by default; applied 2026-12-30 after a yes
+- [x] Settings: the switch, saved across a reload
+- [x] `/unsubscribe/<token>`: GET shows one button and changes nothing; POST (button or one-click) turns email off; bad token changes nothing
+- [x] Email base template with the link in the footer; `send_email` sends our `List-Unsubscribe` headers
+- [x] Test email: raw headers show only our URL
+- [ ] Tracking off: not possible from the API. Left to try: the account setting, or asking Brevo. Else the operator keeps it named on the privacy page
+- [x] Privacy page: email section, Brevo's data location from its own terms, date
+- [x] ARCHITECTURE § Email, CHANGELOG 1.9.106, FILE_TREE
+- Disproved: that Brevo keeps its own unsubscribe header on this plan; ours replaces it

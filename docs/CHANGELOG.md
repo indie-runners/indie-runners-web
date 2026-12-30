@@ -4,6 +4,32 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.106] — 2026-12-30
+
+### Added — runners can turn our email off (#130)
+
+- **Before: no way to stop an email from us**, and nothing on the privacy page about email, so no
+  email could go to a runner (`docs/PLAN.md`). **Now:** one switch in Settings, on by default; a
+  link in every email that turns it off without signing in; our own one-click unsubscribe header.
+  Nothing on the site sends email yet, and each sender must check `email_enabled` itself.
+- **Feared: a second opt-out list at Brevo**, because it added its own `List-Unsubscribe` and its
+  docs suggest only Enterprise plans can remove it. **Found:** ours, sent through the API, replaces
+  it. Observed in the raw headers of a test email to the operator (2026-12-30).
+- **Wrong belief: tracking can be turned off from the API.** The same email carried the documented
+  consent field and three headers suggested on Brevo's forum; its links were still rewritten and
+  the pixel was still there. The privacy page says so. ARCHITECTURE § Email has the detail.
+- **Privacy page:** what we send, the two ways to turn it off, Brevo as a processor, and where it
+  holds data (France and Belgium, from its data processing agreement).
+- **Migration 017** (`web.users.email_enabled`) was applied 2026-12-30, before this code. It must
+  come first: the code names the column on every read of a user.
+- **Verified, in-memory database:** the switch, the link and the one-click POST; a garbage, cut,
+  re-salted or swapped-id token and a deleted user each get the error page and change nothing;
+  signed out, `/settings` redirects to sign-in and its POST answers `401`.
+- **Verified, headless browser on the real database**, operator's accounts only (minted cookies),
+  at 375px and 1280px: the switch survives a reload; opening the link changes nothing; its button
+  works signed out and signed in as someone else.
+- **Not checked:** a real mail app's one-click against production, and Brevo's block list.
+
 ## [1.9.105] — 2026-12-30
 
 ### Added — the app can send one email, through Brevo (#125)
