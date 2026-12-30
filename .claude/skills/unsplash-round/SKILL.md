@@ -21,7 +21,8 @@ Say this before running anything: the shortlist reads the database, and the
 round itself does too (the fetch reads the index, the backfill writes
 `web.event_images`). That makes this the **one DB-touching session across
 both repos** — ask Paulo whether anything else is running in either repo.
-The Cloud SQL proxy must be up (`scripts/db_proxy.sh`, port 5432).
+The Cloud SQL proxy socket must be up (`systemctl --user status cloud-sql-proxy`;
+a machine without the service: `scripts/db_proxy.sh`).
 
 ## 2. Shortlist
 

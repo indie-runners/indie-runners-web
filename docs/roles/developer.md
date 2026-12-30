@@ -66,16 +66,17 @@ only evidence a change works is that someone ran it.**
 So step 5 is not optional, and it is not "it compiled":
 
 ```bash
-bash scripts/dev.sh          # proxy + app locally
+bash scripts/dev.sh          # app locally, through the /cloudsql proxy socket
 curl -s localhost:8000/ | head -40
 ```
 
-**From a worktree, two steps first** (DEV_NOTES 2026-08-28, W-007).
-`.env` is gitignored, so a fresh worktree cannot even import the app:
+`dev.sh` starts no proxy (#117): it needs the systemd user service's
+socket (#120, ARCHITECTURE § Local development) and names the start
+command if it is missing. **From a worktree, one step first**
+(DEV_NOTES 2026-08-28, W-007). `.env` is gitignored, so a fresh
+worktree cannot even import the app:
 `ln -s ../indie-runners-web/.env .env` (the `.env` ignore rule covers
-the link too). `cloud-sql-proxy` is gitignored beside it, and without
-`ln -s ../indie-runners-web/cloud-sql-proxy cloud-sql-proxy` `dev.sh`
-downloads it again (DEV_NOTES 2026-10-30, W-072). The signed-in tier needs a session cookie you mint:
+the link too). The signed-in tier needs a session cookie you mint:
 
 ```bash
 C=$(python3 -c "
