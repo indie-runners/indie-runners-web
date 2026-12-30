@@ -26,3 +26,14 @@ class SettingsService:
         )
         self.db.commit()
         logger.info("Updated visibility for user %s to %s", user_id, level)
+
+    def update_email_enabled(self, user_id: int, enabled: bool) -> bool:
+        """Turn all our email on or off for one user. False when that user no longer exists."""
+        result = self.db.execute(
+            update(User)
+            .where(User.id == user_id)
+            .values(email_enabled=enabled, updated_at=datetime.now(timezone.utc))
+        )
+        self.db.commit()
+        logger.info("Updated email_enabled for user %s to %s", user_id, enabled)
+        return result.rowcount == 1

@@ -35,11 +35,11 @@ indie-runners-web/
 │   │   ├── attendance_service.py  # AttendanceService: mark_attendance, clear_attendance, get_attendance_for_user, get_attendance_summary; keyed by occurrence_id; visibility filter takes viewer_user_id + viewer_crews
 │   │   ├── auth_service.py   # GoogleAuthService: build_authorize_url, exchange_code_for_token, get_userinfo
 │   │   ├── crew_service.py   # CrewService: crew CRUD, hub agenda (list_agenda), membership, shares_crew_with, get_viewer_crew_ids, get_attendee_crew_ids, invite lifecycle (active/rotate/find/add_member), remove_member hand-over (shared with delete_account)
-│   │   ├── email_service.py  # send_email: one template from templates/email/ to one address through Brevo; raises, never retries (#125)
+│   │   ├── email_service.py  # send_email: one template from templates/email/ to one address through Brevo; raises, never retries (#125); the signed unsubscribe link (#130)
 │   │   ├── event_image_service.py # EventImageService: get_or_create_for_events; lazy-on-read stock assignment, terrain-matched random pick; _heal_defaulted_terrain repairs rows that locked in 'mixed' from a NULL source terrain (one-shot, skips dedicated, commits on its own Session)
 │   │   ├── profile_service.py     # ProfileService: get_profile — builds going_upcoming, going_past, interested shelves (counts for the stat boxes) plus the two TimelineRow(row, flag) lists the page renders: upcoming_timeline (going+interested interleaved by date) and past_timeline (most recent first); visibility gate takes viewer_crews (crews_only iff shared crew)
 │   │   ├── race_service.py   # RaceService: list_races, country_list, assign_gradient; display helpers format_date_range, format_tbc_expected, parse_race_formats/format_label/race_format_labels (race_format is a JSON array string), truncate_for_meta; RACE_FORMAT_CHOICES drives both the filter whitelist and the checkbox UI
-│   │   ├── settings_service.py    # SettingsService: update_visibility — writes web.users.visibility (public/crews_only)
+│   │   ├── settings_service.py    # SettingsService: update_visibility — writes web.users.visibility (public/crews_only); update_email_enabled (#130)
 │   │   └── user_service.py   # UserService: get_or_create_user_from_google, delete_account
 │   └── templates/
 │       ├── base.html              # Common layout: nav (avatar dropdown: My profile / Settings / Log out), fonts, footer
@@ -58,10 +58,12 @@ indie-runners-web/
 │       ├── privacy.html           # GDPR privacy policy (linked in footer)
 │       ├── profile.html           # User profile: stats strip (been there / going / interested), self-only visibility summary linking to /settings, a Race calendar list (going + interested, date-sorted, per-row status flag) and a Been there section below it; both render through one shared race_row macro
 │       ├── profile_hidden.html    # Generic placeholder for private / crews-blocked profiles — no name, avatar, or stats
-│       ├── settings.html          # Self-only settings page: visibility radios (public/crews_only/private), preview link, inline Crews section (list + Create CTA)
+│       ├── settings.html          # Self-only settings page: visibility radios (public/crews_only/private), the email switch, preview link, inline Crews section (list + Create CTA)
 │       ├── stats.html             # Public /stats: events tracked, checked in 30 days, last 10 checked (linked in footer)
 │       ├── terms.html             # Terms of Use (linked in footer)
+│       ├── unsubscribe.html       # /unsubscribe/<token>: ask, done or bad link; no GoatCounter (#130)
 │       ├── email/                 # Email bodies, rendered by email_service, not by a route; each sets its subject
+│       │   ├── base.html          # The layout every email extends: body block and the unsubscribe footer (#130)
 │       │   └── test.html          # The hand-sent test email
 │       └── partials/
 │           ├── avatar_strip.html  # Shared macro: renders visible avatars, then stock silhouettes for hidden attendees, then +N overflow
@@ -98,7 +100,8 @@ indie-runners-web/
 │   ├── 013_event_image_attribution.sql # Adds attribution_name/url/source_url to web.event_images (nullable, additive)
 │   ├── 014_visibility_two_levels.sql   # private -> crews_only, CHECK narrowed to two levels (W-076; run after the code deploys)
 │   ├── 015_display_name_short.sql      # full names -> 'Paulo M.' on multi-token rows, re-runnable (W-090; run after the code deploys)
-│   └── 016_users_signup_source.sql     # six nullable signup_* columns on web.users, no backfill (#53; run before the code deploys)
+│   ├── 016_users_signup_source.sql     # six nullable signup_* columns on web.users, no backfill (#53; run before the code deploys)
+│   └── 017_users_email_enabled.sql     # the one email switch on web.users, on by default (#130; run before the code deploys)
 ├── scripts/
 │   ├── cloud-sql-proxy.service      # systemd user unit: keeps the v1 proxy up in socket mode at /cloudsql (#120); installed by copying, ARCHITECTURE § Local development
 │   ├── db_proxy.sh                  # Foreground socket proxy at /cloudsql for a machine without the service; refuses beside a running one; downloads the binary to the repo root

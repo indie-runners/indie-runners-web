@@ -58,6 +58,24 @@
   </section>
 
   <section class="settings-section">
+    <h2 class="section-title">Emails</h2>
+    <p class="settings-help">
+      One switch for every email we send you.
+    </p>
+    <form method="post" action="/settings/email" class="settings-form">
+      <label class="settings-radio">
+        <input type="checkbox" name="email_enabled" value="1"
+               {% if current_user.email_enabled %}checked{% endif %}>
+        <span class="settings-radio-label">
+          <strong>Send me emails</strong>
+          <span class="settings-radio-sub">Emails about the races you and your crews are going to.</span>
+        </span>
+      </label>
+      <button type="submit" class="settings-submit">Save</button>
+    </form>
+  </section>
+
+  <section class="settings-section">
     <h2 class="section-title">Delete account</h2>
     <p class="settings-help">
       Permanently removes your account, your sign-in link to Google, every

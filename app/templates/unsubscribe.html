@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Emails — Indie Runners{% endblock %}
+
+{# This page's address is one person's unsubscribe link: keep it out of GoatCounter. #}
+{% block analytics %}{% endblock %}
+
+{% block content %}
+<div class="settings-page">
+
+  <header class="settings-head">
+    <h1 class="settings-title">
+      {%- if state == "invalid" %}This link doesn't work
+      {%- elif state == "done" %}Emails are off
+      {%- else %}Turn off emails?{% endif -%}
+    </h1>
+  </header>
+
+  <section class="settings-section">
+    {% if state == "invalid" %}
+    <p class="settings-help">
+      Nothing was changed. Open the link from the email again, or switch
+      emails off in <a href="/settings">Settings</a>.
+    </p>
+    {% elif state == "done" %}
+    <p class="settings-help">
+      We won't send any more emails to the account this link belongs to. You
+      can turn them back on in <a href="/settings">Settings</a>.
+    </p>
+    {% else %}
+    <p class="settings-help">
+      This stops every email from Indie Runners to the account this link
+      belongs to.
+    </p>
+    <form method="post" class="settings-form">
+      <button type="submit" class="settings-submit">Turn off emails</button>
+    </form>
+    {% endif %}
+  </section>
+
+</div>
+{% endblock %}

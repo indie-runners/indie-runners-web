@@ -1,8 +1,6 @@
+{% extends "base.html" %}
 {% set subject = "Indie Runners test email" %}
-<!DOCTYPE html>
-<html lang="en">
-<body>
+{% block body %}
   <p>Hi {{ name }},</p>
-  <p>This is a test email from <a href="https://indierunners.co">indierunners.co</a>.</p>
-</body>
-</html>
+  <p>This is a test email. See the race list: https://indierunners.co</p>
+{% endblock %}

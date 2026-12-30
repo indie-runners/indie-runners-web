@@ -1975,6 +1975,8 @@ footer a:hover { color: var(--accent-light); }
   line-height: 1.5;
 }
 
+.settings-help a { color: inherit; }
+
 .settings-error {
   background: #fce8e8;
   border: 1px solid #e6b3b3;

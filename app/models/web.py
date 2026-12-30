@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from sqlalchemy import BigInteger, Date, Integer, Text, String, TIMESTAMP, ForeignKey, CheckConstraint, UniqueConstraint, Index
+from sqlalchemy import BigInteger, Boolean, Date, Integer, Text, String, TIMESTAMP, ForeignKey, CheckConstraint, UniqueConstraint, Index
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -22,6 +22,8 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True), nullable=False)
     visibility: Mapped[str] = mapped_column(String(16), nullable=False, default="public")
+    # False: no email of any kind. Every sender must check it (#130, migration 017).
+    email_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     # Where the user signed up from, written once at creation (#53, migration 016).
     signup_source: Mapped[str | None] = mapped_column(Text)
     signup_medium: Mapped[str | None] = mapped_column(Text)
