@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Verified against a stub in place of Brevo:** a lowercase and an uppercase link, a template
   without `base.html`, and one with another user's unsubscribe URL each raise, with no request made.
   `test.html` goes through, and so do an `<abbr>` tag and a value holding an escaped `<a`.
+- **Verified, one real send to the operator:** Brevo answered `201`.
 - **Not checked:** other tags that take an address, such as `<area>` or a form; whether Brevo
   rewrites those is unknown.
 

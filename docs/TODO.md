@@ -6,5 +6,5 @@ _2026-12-30_
 
 - [x] `send_email` raises before sending on an `<a` tag (any case) or a missing unsubscribe URL
 - [x] Against a stub: a linked template, one without `base.html`, and `test.html`
-- [ ] One real test email to the operator, Brevo `201`
+- [x] One real test email to the operator, Brevo `201`
 - [x] ARCHITECTURE § Email, CHANGELOG 1.9.107
