@@ -4,6 +4,30 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.108] — 2026-12-30
+
+### Added — a dry run of the race-eve email (#137)
+
+- **Before: nobody could see who the race-eve email would reach** (`docs/PLAN.md`, step 3). **Now:**
+  `scripts/race_eve_dry_run.py --date <day>` prints the editions that start the day after, each runner
+  marked Going with their greeting or why they are left out, and one rendered email. It sends and
+  writes nothing.
+- **Feared: a stale date**, because the profile reads the date saved when the runner marked the race.
+  The script reads `core.event_occurrences.start_date` instead. **Found:** it equals the start date the
+  event page reads on every row of the serving view (3154), and the page shows the same day for
+  Transgrancanaria 2027 (16 races, 23 February to 7 March) and Berliner Silvesterlauf 2026.
+- **Statuses found:** `upcoming` and `past` always have a start date and pass; `tbc` never has one and
+  does not. Any other status, and an event that is not `active` (it has no page), stays out. No Going
+  mark lacks an edition; the script counts them on every run.
+- **`send_email`'s two checks moved to `render_email`**, which both call, so the dry run renders every
+  selected runner's email through the same checks as a send.
+- **Verified on the real database**, read-only and with no Brevo key: a day with Going marks, the eve
+  of a multi-race event, a past day, and a day with nothing to send. Output: `evidence #137`.
+- **Verified with stubbed rows**, since no selected edition had such a runner: no address, email off,
+  no name, a two-word first name, and a race name with an apostrophe and `<`. `send_email` against a
+  stub: a link or a missing unsubscribe URL still raises with no request made; a good email goes through.
+- **Not checked:** the email in a mail app. For a past day, marks and switches are read as they are now.
+
 ## [1.9.107] — 2026-12-30
 
 ### Changed — `send_email` refuses an email that breaks the privacy page's promises (#133)
