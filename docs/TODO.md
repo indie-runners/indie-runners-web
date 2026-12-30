@@ -1,18 +1,16 @@
-# TODO: #125 — the app can send one email: a transactional sender and one test send
+# TODO: #130 — runners can turn email off: one switch, an unsubscribe link, the privacy page
 
 > The developer's per-ticket checklist, overwritten by the next ticket.
 
 _2026-12-30_
 
-- [x] Compare two transactional services in a comment on #125: price at our volume, EU data location, SPF/DKIM, Python API
-- [x] Brevo approved, account opened, domain authenticated (2026-12-30)
-- [x] `app/services/`: one function, template name + context + one address → render Jinja → send; raises on failure, no retry
-- [x] API key from an env var (`app/config.py`); app starts without it, only a send fails; `.env.example`, `sync_env_from_secrets.sh`
-- [x] DNS records listed in the PR body. Disproved: that infra applies them; the zone is at WordPress.com and all four were added there 2026-12-30
-- [x] Two test emails, operator only: the first was forwarded and hid Brevo's SPF; the direct one shows both in Gmail's security details
-- [x] ARCHITECTURE (service and why), CHANGELOG with version bump, FILE_TREE for new files
-- Measured: app boots and `/` renders, anon and minted cookie, with the key unset
-- Settled: plain HTTPS through `httpx`, already locked
-- Settled: SPF passes for Brevo's bounce domain, no record of ours needed
-- Found: Gmail shows an Unsubscribe button we did not add (Working board, for step 2)
-- After the merge: re-run `sync_env_from_secrets.sh` in the main checkout. Not before: `Settings` on `master` refuses the undeclared key
+- [ ] Migration 017: one boolean on `web.users`, on by default (file only; the apply waits for a yes)
+- [ ] Settings: the switch, saved across a reload
+- [ ] `/unsubscribe/<token>`: GET shows one button and changes nothing; POST (button or one-click) turns email off; bad token changes nothing
+- [ ] Email base template with the link in the footer; `send_email` sends our `List-Unsubscribe` headers
+- [ ] Test email to the operator: raw headers show only our URL, links are direct, no pixel
+- [ ] Privacy page: email section, Brevo's data location from its own terms, date
+- [ ] ARCHITECTURE § Email, CHANGELOG with version bump, FILE_TREE
+- Unsure: whether Brevo's plan lets our header replace its own. Its API reference says "standard email headers are not supported"
+- Unsure: whether tracking can be turned off. Brevo's forum says on request, Enterprise plans only; the free setting is "anonymous"
+- If the header cannot be replaced: stop and say so on #130
