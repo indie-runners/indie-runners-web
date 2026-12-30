@@ -35,6 +35,7 @@ indie-runners-web/
 │   │   ├── attendance_service.py  # AttendanceService: mark_attendance, clear_attendance, get_attendance_for_user, get_attendance_summary; keyed by occurrence_id; visibility filter takes viewer_user_id + viewer_crews
 │   │   ├── auth_service.py   # GoogleAuthService: build_authorize_url, exchange_code_for_token, get_userinfo
 │   │   ├── crew_service.py   # CrewService: crew CRUD, hub agenda (list_agenda), membership, shares_crew_with, get_viewer_crew_ids, get_attendee_crew_ids, invite lifecycle (active/rotate/find/add_member), remove_member hand-over (shared with delete_account)
+│   │   ├── email_service.py  # send_email: one template from templates/email/ to one address through Brevo; raises, never retries (#125)
 │   │   ├── event_image_service.py # EventImageService: get_or_create_for_events; lazy-on-read stock assignment, terrain-matched random pick; _heal_defaulted_terrain repairs rows that locked in 'mixed' from a NULL source terrain (one-shot, skips dedicated, commits on its own Session)
 │   │   ├── profile_service.py     # ProfileService: get_profile — builds going_upcoming, going_past, interested shelves (counts for the stat boxes) plus the two TimelineRow(row, flag) lists the page renders: upcoming_timeline (going+interested interleaved by date) and past_timeline (most recent first); visibility gate takes viewer_crews (crews_only iff shared crew)
 │   │   ├── race_service.py   # RaceService: list_races, country_list, assign_gradient; display helpers format_date_range, format_tbc_expected, parse_race_formats/format_label/race_format_labels (race_format is a JSON array string), truncate_for_meta; RACE_FORMAT_CHOICES drives both the filter whitelist and the checkbox UI
@@ -60,6 +61,8 @@ indie-runners-web/
 │       ├── settings.html          # Self-only settings page: visibility radios (public/crews_only/private), preview link, inline Crews section (list + Create CTA)
 │       ├── stats.html             # Public /stats: events tracked, checked in 30 days, last 10 checked (linked in footer)
 │       ├── terms.html             # Terms of Use (linked in footer)
+│       ├── email/                 # Email bodies, rendered by email_service, not by a route; each sets its subject
+│       │   └── test.html          # The hand-sent test email
 │       └── partials/
 │           ├── avatar_strip.html  # Shared macro: renders visible avatars, then stock silhouettes for hidden attendees, then +N overflow
 │           ├── race_row.html      # Single event as a compact row on the crew agenda row's styles (?view=list)
@@ -98,9 +101,10 @@ indie-runners-web/
 │   └── 016_users_signup_source.sql     # six nullable signup_* columns on web.users, no backfill (#53; run before the code deploys)
 ├── scripts/
 │   ├── cloud-sql-proxy.service      # systemd user unit: keeps the v1 proxy up in socket mode at /cloudsql (#120); installed by copying, ARCHITECTURE § Local development
-│   ├── db_proxy.sh                  # Starts Cloud SQL Auth Proxy for local development (standalone)
-│   ├── dev.sh                       # One-command local dev: starts proxy if needed, then uvicorn --reload on :8000
+│   ├── db_proxy.sh                  # Foreground socket proxy at /cloudsql for a machine without the service; refuses beside a running one; downloads the binary to the repo root
+│   ├── dev.sh                       # Local dev: checks the /cloudsql socket (names the start command if absent), then uvicorn --reload on :8000
 │   ├── deploy.sh                    # Builds image via Cloud Build and deploys to Cloud Run (europe-west1; image only, the service shape is indie-runners-infra/web/)
+│   ├── sync_env_from_secrets.sh     # Rebuilds .env from Secret Manager (socket DATABASE_URL, Google client); SECRET_KEY made locally; --print writes nothing (#117)
 │   ├── generate_stock_manifest.py   # Parses docs/stock_credits.md into app/imaging/stock_manifest.json; aborts on mismatch with inputs/stock/
 │   ├── generate_dedicated_manifest.py # Parses docs/dedicated_credits.md into app/imaging/dedicated_manifest.json; aborts on mismatch with inputs/dedicated/
 │   ├── growth_numbers.py            # Read-only: prints the crew-growth numbers (#51) to stdout; operator id by --operator-id or GROWTH_OPERATOR_ID; output goes to evidence, never a tracked file
@@ -130,9 +134,9 @@ indie-runners-web/
 │   └── workflows/
 │       └── ci.yml         # docker build, plus migrations/ applied on the scraper's pinned baseline (one read-only secret); no deploy
 ├── .dockerignore          # Excludes .git, .venv, docs/, scripts/, migrations/, tickets/, .claude/, local-only dirs, .env from image
-├── .env.example           # Documents all required environment variables
+├── .env.example           # Documents every variable; scripts/sync_env_from_secrets.sh writes the local .env
 ├── .gitattributes         # tickets/BACKLOG.csv eol=lf: the board stays LF whatever editor writes it (W-015)
-├── .gitignore             # Includes cloud-sql-proxy: untracked since W-045, scripts/dev.sh downloads it on demand
+├── .gitignore             # Includes cloud-sql-proxy: untracked since W-045, scripts/db_proxy.sh downloads it on demand
 ├── Dockerfile             # python:3.11-slim, installs requirements.lock, runs uvicorn on $PORT
 ├── LICENSE                # AGPL-3.0, verbatim GNU text (W-059)
 ├── README.md              # What the service is, how the repo is built, copyright and license line

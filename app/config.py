@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     unsplash_access_key: str | None = None
     # The scraper's robots.txt token, named on /bot; set by infra on the service.
     crawler_name: str | None = None
+    # Brevo, for app/services/email_service.py. Unset, the app runs and only a send fails.
+    brevo_api_key: str | None = None
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 

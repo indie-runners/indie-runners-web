@@ -256,6 +256,19 @@ Business logic lives in focused service classes, one per domain:
 - `ProfileService` (`app/services/profile_service.py`) — builds three shelves (going upcoming, going past, interested) from `web.attendance` joined to `core.events` and `core.event_occurrences`, plus two lists of `TimelineRow(row, flag)` derived from them: `upcoming_timeline` (going and interested interleaved, by month then date, a TBC edition last under its expected month — December if unknown — the crew hub's rule, W-098) and `past_timeline` (been-there rows, most recent first). Each `TimelineRow` carries its `month`, so the template prints the hub's month heading when it changes and does no date arithmetic. The shelves survive because the stat boxes count them; the timelines are what the page lists. `flag` is `been_there` / `going` / `interested`, derived once in the service so the template does no date arithmetic. Past races are a **separate list rather than the tail of one merged timeline** — sorting everything by date put a long history above the races a runner still has ahead of them. Loads target user + visibility; takes `viewer_crews` and returns `ProfileView(is_visible=False)` when target is missing (to avoid enumeration), or `crews_only` and viewer shares no crew, and the viewer is not the target. **A row links to its event page only when the serving view still serves it** (`ProfileRow.has_page`, an `EXISTS` on the view in the same query): the profile reads `core.*` tables that keep every occurrence, the event page reads the view, which drops a non-TBC race the day after it runs **Location and terrain come from the MV, event-level** (W-027): `core.events.location` / `event_type` are NULL on every row. The attended edition wins when the MV still holds it; otherwise the edition it does hold supplies them, which assumes a series keeps its start town and terrain. On 2026-10-25 that was 29 of 46 attendance rows. Location is `event_location()` over the attended edition's MV rows where it has any, else all of the event's rows (W-070; one query for every attended event, grouped in Python); terrain the longest race's (the hero's), `mv_id` breaking ties.
 - `SettingsService` (`app/services/settings_service.py`) — validates and writes `web.users.visibility`. Selectable set is `{'public', 'crews_only'}` (W-076).
 - `CrewService` (`app/services/crew_service.py`) — crew CRUD (`create_crew`, `get_crew_by_slug`, `list_crews_for_user`), the hub agenda (`list_agenda`: one attendance read, one MV read, grouped in Python), membership (`is_member`, `is_admin`, `list_members`, `add_member`, `shares_crew_with`), the visibility-thread helpers (`get_viewer_crew_ids`, `get_attendee_crew_ids`), and invite lifecycle (`active_invite_for_crew`, `rotate_invite`, `find_crew_by_invite_token`). `create_crew` inserts crew + admin membership + fresh invite in one commit, so a new crew has a live invite URL immediately.
+- `send_email` (`app/services/email_service.py`, #125) — a function, not a class: renders one template from `app/templates/email/` and sends it to one address through Brevo. Nothing calls it yet; see Email.
+
+## Email
+
+**Brevo sends it (decided 2026-12-30, #125).** Compared with Scaleway Transactional Email on the ticket: both are EU companies and free or near free at our volume. Scaleway's terms exclude marketing email, which a recurring crew email that is on by default could be judged to be; Brevo carries both kinds. It is one HTTPS `POST` through `httpx`, no SDK. Templates stay in this repo and no Brevo template or contact list is used, so changing provider means `send_email`, the key and the DNS records.
+
+- **A template sets its own subject** (`{% set subject = … %}`). The Jinja environment is separate from the site's: `StrictUndefined`, so a missing variable raises instead of sending a gap.
+- **A refused request raises, and nothing retries.** Tested: no key, a rejected key (`401`), a server error, a timeout, a missing template variable. After a timeout the email may still have gone out. The log line carries the status only, since Brevo's error body can quote the address.
+- **Accepted is not delivered.** `201` means Brevo took the email. A bounce, or an address on Brevo's own block list (its Unsubscribe, below), returns no error here and is not handled.
+- **The sender is `paulo@indierunners.co`**, the contact address the site already publishes, so replies reach the operator. DKIM signs the domain, so changing the local part needs no DNS change.
+- **DNS is at WordPress.com, edited by hand**, not in the infra repo's code: a `brevo-code` TXT, DKIM CNAMEs `brevo1._domainkey` and `brevo2._domainkey`, and `_dmarc` at `p=none`. No SPF record of ours: the bounce address is on Brevo's domain, so SPF passes for that domain, and DMARC alignment rests on DKIM alone. Observed in the direct test email's raw headers: `dkim=pass` for `indierunners.co`, `spf=pass` for Brevo's bounce domain, `dmarc=pass`.
+- **The API key expires 2027-12-30, or after 90 days unused** as Brevo's form showed it. Its one permission is transactional email. A lapsed key probably fails like a wrong one (`401`); not observed.
+- **What Brevo adds to every email, observed in the test email:** links rewritten through a Brevo tracking redirect, a hidden open-tracking pixel, and its own one-click `List-Unsubscribe` (Gmail's Unsubscribe button). None is in our template. The unsubscribe has to be reconciled with our own opt-out, and tracking settled for the privacy page, before any email to a user.
 
 ## Session management
 
@@ -382,6 +395,7 @@ Required variables:
 - `GOOGLE_REDIRECT_URI` — callback URL registered with Google (prod: `https://indierunners.co/auth/google/callback`)
 - `TILE_VERSION` — tile prefix served for event tiles. Default lives in `app/config.py` (currently `v02`); the env var only needs setting to override for a temporary trial. Corresponds to `gs://indie-runners-web-tiles/tiles/<version>/`. To make a new version permanent, edit `app/config.py`, commit, redeploy.
 - `CRAWLER_NAME` — optional. The scraper's robots.txt token, named on `/bot` (#33). Unset, the page names no crawler and its opt-out tells the reader to take the name from the user agent; it still answers `200`. Set on the service by infra, never hard-coded here, so the page follows the scraper's configured name.
+- `BREVO_API_KEY` — optional (#125). Unset, the app runs and only `send_email` raises. Secret `indie-runners-web-brevo-api-key`; set on the service by infra.
 
 Optional, workstation only:
 
@@ -527,13 +541,14 @@ When adding links on a dark-background surface, always use `--link-on-dark` rath
 
 ## Local development
 
-The Cloud SQL Auth Proxy (v1) is used to tunnel a TCP connection to the Cloud SQL instance on `localhost:5432`. The easiest way to start everything is:
-
-```bash
-bash scripts/dev.sh
-```
-
-This starts the proxy (skipping it if port 5432 is already in use) and then launches `uvicorn app.main:app --reload` on `http://localhost:8000`. Ctrl+C stops both. If you need the proxy standalone (e.g. to run psql), use `bash scripts/db_proxy.sh` instead.
+**Local work uses production's socket form (1.9.104, #117).** `bash scripts/sync_env_from_secrets.sh`
+(`--print` writes nothing) rebuilds `.env`: `DATABASE_URL`, the Google client and the Brevo key from Secret
+Manager; `DEBUG=true` (else the cookie is https-only and an http sign-in loses it) and the
+localhost redirect as config; `SECRET_KEY` made on the machine, never production's, kept on a
+re-run; `UNSPLASH_ACCESS_KEY` carried over; old file as `.env.bak`. The app, scripts and the audit
+all read through the socket proxy below. `bash scripts/dev.sh` (uvicorn `--reload` on :8000) starts
+no proxy; with no socket it names the start command. `scripts/db_proxy.sh` is a foreground socket
+proxy for a machine without the service.
 
 The active gcloud account must have the `cloudsql.client` role on the project (`paulo@indierunners.co`).
 

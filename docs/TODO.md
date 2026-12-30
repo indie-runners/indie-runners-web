@@ -1,14 +1,18 @@
-# TODO: #120 — the local database proxy runs as a service, not by hand
+# TODO: #125 — the app can send one email: a transactional sender and one test send
 
 > The developer's per-ticket checklist, overwritten by the next ticket.
 
-_2026-12-18_
+_2026-12-30_
 
-- [x] `scripts/cloud-sql-proxy.service`: systemd user unit, v1 flags exactly `-dir=/cloudsql -instances=…`, `Restart=always`, no start limit, binary at `%h/.local/bin/`
-- [x] `systemd-analyze --user verify`; restart and stale-socket behaviour in a throwaway `-dir` before touching `/cloudsql`
-- [x] ARCHITECTURE § Local development (service paragraph only; TCP/`dev.sh` text is #117's), FILE_TREE, CHANGELOG
-- [x] Switch-over with Paulo: lingering (sudo, his), install, no live socket clients, his yes to stop the hand-started proxy, start
-- Measure: `systemctl --user status` before/after a kill (to evidence #120); auditor recipe row count through the socket; which credential source the proxy names in `journalctl`.
-- Unsure: what an expired ADC looks like in the journal (reproduce in a throwaway, or say not observed); boot start is unverified until a real reboot.
-- Disproved: the ticket expected `systemctl --user status` output in the PR; it carries home paths and PIDs, so it is in evidence #120.
-- Open: a real reboot; a real credential expiry, or one mid-run.
+- [x] Compare two transactional services in a comment on #125: price at our volume, EU data location, SPF/DKIM, Python API
+- [x] Brevo approved, account opened, domain authenticated (2026-12-30)
+- [x] `app/services/`: one function, template name + context + one address → render Jinja → send; raises on failure, no retry
+- [x] API key from an env var (`app/config.py`); app starts without it, only a send fails; `.env.example`, `sync_env_from_secrets.sh`
+- [x] DNS records listed in the PR body. Disproved: that infra applies them; the zone is at WordPress.com and all four were added there 2026-12-30
+- [x] Two test emails, operator only: the first was forwarded and hid Brevo's SPF; the direct one shows both in Gmail's security details
+- [x] ARCHITECTURE (service and why), CHANGELOG with version bump, FILE_TREE for new files
+- Measured: app boots and `/` renders, anon and minted cookie, with the key unset
+- Settled: plain HTTPS through `httpx`, already locked
+- Settled: SPF passes for Brevo's bounce domain, no record of ours needed
+- Found: Gmail shows an Unsubscribe button we did not add (Working board, for step 2)
+- After the merge: re-run `sync_env_from_secrets.sh` in the main checkout. Not before: `Settings` on `master` refuses the undeclared key
