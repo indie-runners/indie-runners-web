@@ -1,6 +1,12 @@
 {% extends "base.html" %}
 {% set subject = "Good legs at " ~ race %}
 {% block body %}
-  <p>{{ greeting }} just passing by to wish you good legs in the event {{ race }} coming up.</p>
-  <p>Best wishes from us at indie runners.</p>
+  <p>Hey{% if name %} {{ name }}{% endif %},</p>
+  <p>{{ race }} starts tomorrow. Wishing you good legs and a great run.</p>
+  {% if who_else %}
+  <p>{{ who_else }}<br>
+  {{ event_url }}</p>
+  {% endif %}
+  <p>Paulo, Indie Runners</p>
 {% endblock %}
+{% block reason %}You're getting this because you marked yourself as going to {{ race }} on Indie Runners.{% endblock %}
