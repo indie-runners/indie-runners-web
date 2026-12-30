@@ -78,10 +78,9 @@ not a set of tickets. Record each item's outcome in its Status.
 
 ## 3. Tickets
 
-An Issue from `.github/ISSUE_TEMPLATE/ticket.md`: what is wrong ·
-evidence **pasted verbatim** where README's public rule allows it,
-otherwise named as `AUDIT_<ts> F<n>` · acceptance that is observable ·
-**out of scope**, always · source. Labels, one of each, set now:
+An Issue from `.github/ISSUE_TEMPLATE/ticket.md`, its sections and
+their order as `pm.md` § Writing a ticket gives them; **out of scope**,
+always. Labels, one of each, set now:
 
 ```bash
 gh issue create --title "[BUG] <defect>" --body-file <file> \
