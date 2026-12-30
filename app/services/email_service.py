@@ -55,10 +55,10 @@ def render_email(template_name: str, context: dict, user_id: int) -> tuple[str, 
     return email.subject, html
 
 
-def send_email(template_name: str, context: dict, to: str, user_id: int) -> None:
+def send_email(template_name: str, context: dict, to: str, user_id: int) -> httpx.Response:
     """Render an email with render_email, whose checks raise before anything is sent, and send it.
 
-    The caller checks email_enabled first.
+    The caller checks email_enabled first. Returns Brevo's response, whose body has the message id.
 
     Raises when Brevo refuses the request or cannot be reached, and never retries: after a timeout
     the email may still have gone out. A 201 is acceptance, not delivery: bounces and Brevo's own
@@ -85,4 +85,4 @@ def send_email(template_name: str, context: dict, to: str, user_id: int) -> None
     if not response.is_success:
         # The body says why (bad key, no credits). Not logged: it can quote the address.
         logger.warning(f"Brevo refused an email: {response.status_code}")
-    response.raise_for_status()
+    return response.raise_for_status()
