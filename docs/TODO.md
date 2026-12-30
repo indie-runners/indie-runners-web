@@ -1,12 +1,12 @@
-# TODO: #137 — a dry run of the race-eve email: who it would reach, and what it says
+# TODO: #139 — send the race-eve email by hand for 31 December 2026
 
 > The developer's per-ticket checklist, overwritten by the next ticket.
 
 _2026-12-30_
 
-- [x] `render_email` split out of `send_email`, so the dry run meets the same two checks
-- [x] `race_eve.html`, and the first name from `display_name`
-- [x] `scripts/race_eve_dry_run.py`: one read for the day, read-only, no Brevo key
-- [x] Measure: occurrence statuses found, Going marks with no edition, start date against the event page
-- [x] Run for a day with Going marks and a day with none; output to `evidence #137`
-- [x] ARCHITECTURE § Email, FILE_TREE, CHANGELOG 1.9.108
+- [ ] `--send` on `scripts/race_eve_dry_run.py`, off by default: today only, stops at the first error
+- [ ] Refuse to send with a key production does not sign with: its unsubscribe links would be dead
+- [ ] Test against a stub: a good run, an error half way, the wrong key, another day
+- [ ] #134's two checks, on one test email to the operator
+- [ ] Dry run for 2026-12-30 shown, the operator's yes, then one send; result in `evidence #139`
+- [ ] CHANGELOG, ARCHITECTURE § Email, FILE_TREE
