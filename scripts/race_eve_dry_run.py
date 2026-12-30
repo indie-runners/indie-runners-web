@@ -96,7 +96,7 @@ def send_all(emails) -> int:
     # A link signed with another key is dead in production. The GET changes nothing.
     check = httpx.get(unsubscribe_url(emails[0][0].user_id))
     if check.status_code != 200:
-        print(f"\nNothing sent: production answers {check.status_code} to our unsubscribe link. Is SECRET_KEY production's?")
+        print(f"\nNothing sent: production answers {check.status_code} to our unsubscribe link. 400: SECRET_KEY is not production's. 404: the page is not deployed.")
         return 1
     print()
     for i, (r, context) in enumerate(emails):

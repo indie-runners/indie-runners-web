@@ -4,6 +4,27 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.109] — 2026-12-30
+
+### Added — the race-eve email can be sent by hand (#139)
+
+- **Before: only a dry run**, with a race the next day and the scheduled send not built. **Now:**
+  `scripts/race_eve_dry_run.py --send` emails each selected runner once, refuses any day but today, and
+  stops at the first error, naming who was sent and who was not tried. Nothing records a send, so a
+  second run would email everyone again. `send_email` returns Brevo's response, for the message id.
+- **Wrong belief: once merged, the unsubscribe page was there.** It had not been deployed, so the link
+  in every email would have been a 404. The operator found it by opening one from the dry run, before
+  any send. **Cost:** none to runners; one deploy the ticket did not plan (decided 2026-12-30).
+- **Links made with a local key do not work in production**, and nothing would have said so. So `--send`
+  first opens one link in production and sends nothing unless it answers 200. The operator ran the send
+  with production's key in that one command's environment.
+- **Verified against stubs:** a full send, a refusal and a timeout half way, the wrong key, another day,
+  and a day with nobody to send to. Without `--send` no request is made.
+- **Verified live:** the headers and Brevo's tracking setting (#134) on one test email to the operator;
+  `master` run locally in both tiers, then deployed as `indie-runners-web-00118-b5g`; one real send for
+  the editions of 31 December, every request answered `201`. Output: `evidence #139`.
+- **Not checked:** delivery. A `201` is acceptance, and bounces are not read.
+
 ## [1.9.108] — 2026-12-30
 
 ### Added — a dry run of the race-eve email (#137)

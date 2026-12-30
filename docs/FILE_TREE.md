@@ -64,7 +64,7 @@ indie-runners-web/
 │       ├── unsubscribe.html       # /unsubscribe/<token>: ask, done or bad link; no GoatCounter (#130)
 │       ├── email/                 # Email bodies, rendered by email_service, not by a route; each sets its subject
 │       │   ├── base.html          # The layout every email extends: body block and the unsubscribe footer (#130)
-│       │   ├── race_eve.html      # The good-luck email the day before a race (#137); only the dry run renders it
+│       │   ├── race_eve.html      # The good-luck email the day before a race (#137); sent by hand with race_eve_dry_run.py --send
 │       │   └── test.html          # The hand-sent test email
 │       └── partials/
 │           ├── avatar_strip.html  # Shared macro: renders visible avatars, then stock silhouettes for hidden attendees, then +N overflow
@@ -112,7 +112,7 @@ indie-runners-web/
 │   ├── generate_stock_manifest.py   # Parses docs/stock_credits.md into app/imaging/stock_manifest.json; aborts on mismatch with inputs/stock/
 │   ├── generate_dedicated_manifest.py # Parses docs/dedicated_credits.md into app/imaging/dedicated_manifest.json; aborts on mismatch with inputs/dedicated/
 │   ├── growth_numbers.py            # Read-only: prints the crew-growth numbers (#51) to stdout; operator id by --operator-id or GROWTH_OPERATOR_ID; output goes to evidence, never a tracked file
-│   ├── race_eve_dry_run.py          # Read-only: prints who the race-eve email would reach for --date, and one rendered email (#137); output goes to evidence, never a tracked file
+│   ├── race_eve_dry_run.py          # Prints who the race-eve email would reach for --date, and one rendered email (#137); --send emails them, today only (#139). No database write; output goes to evidence, never a tracked file
 │   ├── photo_candidates.py          # Read-only: ranked shortlist of stock-tile events worth a dedicated photo (engagement, then stock collisions; `--recent` for newest on the site first); reads tile locations from RaceService so they match the rendered tile; flags events with no location
 │   ├── unsplash_fetch.py            # Interactive: searches Unsplash for an event's tile location, contact sheet in the browser, on pick triggers download_location, downloads the original, appends the credit entry, regenerates the manifest and publishes; --no-publish for batching, --query for trail events
 │   ├── unsplash_round.sh            # One round from a `<slug> [query]` file: fetch each (--no-publish), manifest, publish, restart (asks y; redeploys the serving digest), backfill (sets the credits). DB session for the whole run
