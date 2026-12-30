@@ -4,6 +4,34 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.108] — 2026-12-30
+
+### Added — a dry run of the race-eve email (#137)
+
+- **Before: nobody could see who the race-eve email would reach** (`docs/PLAN.md`, step 3). **Now:**
+  `scripts/race_eve_dry_run.py --date <day>` prints the editions that start the day after, each runner
+  marked Going with their greeting and who-else line, or why they are left out, and one rendered email. It sends and
+  writes nothing.
+- **Feared: a stale date**, because the profile reads the date saved when the runner marked the race.
+  The script reads `core.event_occurrences.start_date` instead. **Found:** it equals the start date the
+  event page reads on every row of the serving view (3154), and the page shows the same day for
+  Transgrancanaria 2027 (16 races, 23 February to 7 March) and Berliner Silvesterlauf 2026.
+- **Statuses found:** `upcoming` and `past` always have a start date and pass; `tbc` never has one and
+  does not. Any other status, and an event that is not `active` (it has no page), stays out. No Going
+  mark lacks an edition; the script counts them on every run.
+- **`send_email`'s two checks moved to `render_email`**, which both call, so the dry run renders every
+  selected runner's email through the same checks as a send.
+- **Verified on the real database**, read-only and with no Brevo key: a day with Going marks, the eve
+  of a multi-race event, a past day, and a day with nothing to send. Output: `evidence #137`.
+- **Decided 2026-12-30: the email also says who else is going**, replacing the ticket's text. Crew-mates
+  by first name, else a count of the other runners set to public, else neither line nor link. The names
+  follow the site's own rule (`_is_identity_visible`). `base.html` lets an email state its own reason.
+- **Verified with stubbed rows**, for cases the real days did not have: no address, email off, no name, a
+  two-word first name, a race name with an apostrophe and `<`, every form of the crew and count lines,
+  and a runner whose only company is hidden from them. `send_email` against a stub: a link or a missing
+  unsubscribe URL still raises with no request made; a good email goes through.
+- **Not checked:** the email in a mail app. For a past day, marks and switches are read as they are now.
+
 ## [1.9.107] — 2026-12-30
 
 ### Changed — `send_email` refuses an email that breaks the privacy page's promises (#133)
