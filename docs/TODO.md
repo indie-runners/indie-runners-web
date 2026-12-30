@@ -1,13 +1,15 @@
-# TODO: #117 — local work uses the database socket, and .env is rebuilt from Secret Manager
+# TODO: #125 — the app can send one email: a transactional sender and one test send
 
 > The developer's per-ticket checklist, overwritten by the next ticket.
 
-_2026-12-19_
+_2026-12-30_
 
-- [x] `scripts/sync_env_from_secrets.sh`: DATABASE_URL and Google ID/secret from secrets; redirect URI and DEBUG=true as config; SECRET_KEY made locally; `--print`; `.env.bak`; no Strava
-- [x] Re-run keeps the local SECRET_KEY only from a generated `.env` (a hand-copied key may be production's); UNSPLASH_ACCESS_KEY kept; any other dropped key warned by name
-- [x] `dev.sh`: no TCP proxy; no socket → message naming the start command, before uvicorn; never stops a proxy
-- [x] `db_proxy.sh`: socket form, binary to repo root from any cwd, refuses beside a running `/cloudsql` proxy (v1 takes the socket, #120)
-- [x] `.env.example`, ARCHITECTURE § Local development, FILE_TREE, CHANGELOG; #120's `/cloudsql` sentences true as written
-- Measured: `--print` vs the file; service up, nothing on 5432: `/` anon, minted cookie, and a real Google sign-in (2026-12-26, SSH tunnel); count with no app. dev.sh with no socket: tested on a copy, accepted 2026-12-26 instead of stopping the shared service.
-- Not done here: rewriting the main checkout's `.env`, left to after the merge (`sync_env_from_secrets.sh --print` first).
+- [ ] Compare two transactional services in a comment on #125: price at our volume, EU data location, SPF/DKIM, Python API
+- [ ] Wait: Paulo approves one, opens the account, creates the API key
+- [ ] `app/services/`: one function, template name + context + one address → render Jinja → send; raises on failure, no retry
+- [ ] API key from an env var (`app/config.py`); app starts without it, only a send fails; `.env.example`
+- [ ] DNS records (SPF, DKIM, return-path) listed in the PR body for the PM to route to infra
+- [ ] One test email by hand to the operator only; record whether `spf=pass`/`dkim=pass` was observed
+- [ ] ARCHITECTURE (service and why), CHANGELOG with version bump, FILE_TREE for new files
+- Measure: app boots and `/` renders, anon and minted cookie, with the key unset
+- Unsure: whether the client is an SDK or plain HTTP through an installed dependency (prefer the latter, no new dependency)
