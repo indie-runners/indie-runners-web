@@ -4,6 +4,22 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.107] — 2026-12-30
+
+### Changed — `send_email` refuses an email that breaks the privacy page's promises (#133)
+
+- **Wrong belief: a comment in `base.html` is enough** to keep two promises, that every email has a
+  link to turn email off and that clicks are not tracked. A template that skipped `base.html`, or
+  held an `<a href>`, would have been sent with no error. **Cost:** none yet, nothing sends email to
+  runners. **Now:** `send_email` raises before the request when the HTML has an `<a` tag, in any
+  case, or lacks that recipient's own unsubscribe URL.
+- **Verified against a stub in place of Brevo:** a lowercase and an uppercase link, a template
+  without `base.html`, and one with another user's unsubscribe URL each raise, with no request made.
+  `test.html` goes through, and so do an `<abbr>` tag and a value holding an escaped `<a`.
+- **Verified, one real send to the operator:** Brevo answered `201`.
+- **Not checked:** other tags that take an address, such as `<area>` or a form; whether Brevo
+  rewrites those is unknown.
+
 ## [1.9.106] — 2026-12-30
 
 ### Added — runners can turn our email off (#130)

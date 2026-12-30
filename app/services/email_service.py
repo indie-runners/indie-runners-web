@@ -1,4 +1,5 @@
 import logging
+import re
 from pathlib import Path
 
 import httpx
@@ -41,6 +42,9 @@ def send_email(template_name: str, context: dict, to: str, user_id: int) -> None
 
     user_id is whose email the unsubscribe link turns off. The caller checks email_enabled first.
 
+    Raises before sending when the HTML has an <a> tag or lacks the unsubscribe URL: the privacy page
+    promises no click tracking and a way out in every email.
+
     Raises when Brevo refuses the request or cannot be reached, and never retries: after a timeout
     the email may still have gone out. A 201 is acceptance, not delivery: bounces and Brevo's own
     block list are not seen here.
@@ -49,6 +53,11 @@ def send_email(template_name: str, context: dict, to: str, user_id: int) -> None
         raise RuntimeError("BREVO_API_KEY is not set: cannot send email")
     url = unsubscribe_url(user_id)
     email = _templates.get_template(template_name).make_module({**context, "unsubscribe_url": url})
+    html = str(email).strip()
+    if re.search(r"<a\b", html, re.IGNORECASE):
+        raise ValueError(f"{template_name} has an <a> tag: Brevo would track its clicks")
+    if url not in html:
+        raise ValueError(f"{template_name} lacks the unsubscribe URL: extend base.html")
     response = httpx.post(
         BREVO_SEND_URL,
         headers={"api-key": settings.brevo_api_key},
@@ -61,7 +70,7 @@ def send_email(template_name: str, context: dict, to: str, user_id: int) -> None
                 "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
             },
             "subject": email.subject,
-            "htmlContent": str(email).strip(),
+            "htmlContent": html,
         },
     )
     if not response.is_success:
