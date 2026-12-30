@@ -35,6 +35,7 @@ indie-runners-web/
 │   │   ├── attendance_service.py  # AttendanceService: mark_attendance, clear_attendance, get_attendance_for_user, get_attendance_summary; keyed by occurrence_id; visibility filter takes viewer_user_id + viewer_crews
 │   │   ├── auth_service.py   # GoogleAuthService: build_authorize_url, exchange_code_for_token, get_userinfo
 │   │   ├── crew_service.py   # CrewService: crew CRUD, hub agenda (list_agenda), membership, shares_crew_with, get_viewer_crew_ids, get_attendee_crew_ids, invite lifecycle (active/rotate/find/add_member), remove_member hand-over (shared with delete_account)
+│   │   ├── email_service.py  # send_email: one template from templates/email/ to one address through Brevo; raises, never retries (#125)
 │   │   ├── event_image_service.py # EventImageService: get_or_create_for_events; lazy-on-read stock assignment, terrain-matched random pick; _heal_defaulted_terrain repairs rows that locked in 'mixed' from a NULL source terrain (one-shot, skips dedicated, commits on its own Session)
 │   │   ├── profile_service.py     # ProfileService: get_profile — builds going_upcoming, going_past, interested shelves (counts for the stat boxes) plus the two TimelineRow(row, flag) lists the page renders: upcoming_timeline (going+interested interleaved by date) and past_timeline (most recent first); visibility gate takes viewer_crews (crews_only iff shared crew)
 │   │   ├── race_service.py   # RaceService: list_races, country_list, assign_gradient; display helpers format_date_range, format_tbc_expected, parse_race_formats/format_label/race_format_labels (race_format is a JSON array string), truncate_for_meta; RACE_FORMAT_CHOICES drives both the filter whitelist and the checkbox UI
@@ -60,6 +61,8 @@ indie-runners-web/
 │       ├── settings.html          # Self-only settings page: visibility radios (public/crews_only/private), preview link, inline Crews section (list + Create CTA)
 │       ├── stats.html             # Public /stats: events tracked, checked in 30 days, last 10 checked (linked in footer)
 │       ├── terms.html             # Terms of Use (linked in footer)
+│       ├── email/                 # Email bodies, rendered by email_service, not by a route; each sets its subject
+│       │   └── test.html          # The hand-sent test email
 │       └── partials/
 │           ├── avatar_strip.html  # Shared macro: renders visible avatars, then stock silhouettes for hidden attendees, then +N overflow
 │           ├── race_row.html      # Single event as a compact row on the crew agenda row's styles (?view=list)

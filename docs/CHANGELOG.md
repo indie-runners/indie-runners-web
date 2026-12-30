@@ -4,6 +4,32 @@ All notable changes to the Indie Runners Web project will be documented in this 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.105] — 2026-12-30
+
+### Added — the app can send one email, through Brevo (#125)
+
+- **Before: no way to send email**, which blocks the weekly crew email (`docs/PLAN.md`). **Now:**
+  `send_email(template_name, context, to)` renders one template and sends it. Nothing on the site
+  calls it, so no user gets an email from this release. Why Brevo: ARCHITECTURE § Email.
+- **Wrong belief: infra applies the DNS records, SPF among them.** The zone is at WordPress.com and
+  not in the infra repo's code, and Brevo asks for no SPF record. The operator added the four it
+  does ask for on 2026-12-30. `dig` at the zone's nameserver and a public resolver found all four,
+  the MX and `google-site-verification` unchanged.
+- **Wrong belief: one test email would show both results.** The first went to a forwarded address,
+  so Gmail named the forwarder under "Mailed by", which says nothing about Brevo's SPF. **Cost:** a
+  second send, approved, straight to the operator's Gmail.
+- **Verified, real sends (2, both to the operator):** Brevo answered `201`; both reached the inbox,
+  with no provider branding on the one viewed in full. Gmail's security details on the direct one:
+  "Mailed by" Brevo's domain (SPF) and "Signed by: indierunners.co" (DKIM). Those are Gmail's own
+  labels; the raw `spf=pass` / `dkim=pass` header lines were not read.
+- **Verified, no send:** no key raises before any request; a bogus key got a real `401`; a simulated
+  `500` and timeout each raised after one attempt; a missing variable raised and sent nothing; HTML
+  in a value is escaped in the body, not in the subject. With no key the app starts and `/` renders
+  60 tiles, signed out and signed in (minted cookie). `sync_env_from_secrets.sh --print` lists the key.
+- **Not checked:** whether Brevo rewrites links to count clicks, and its data region.
+- **After merging, run `scripts/sync_env_from_secrets.sh` in the main checkout.** Not before:
+  `Settings` refuses a key it does not declare, so an older checkout would not start.
+
 ## [1.9.104] — 2026-12-19
 
 ### Changed — local work uses the database socket; `.env` is rebuilt from Secret Manager (#117)
