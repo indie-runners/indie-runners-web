@@ -1,24 +1,33 @@
-# Plan: The weekly crew email
+# Plan: The crew emails — race eve, then the weekly digest
 
-> The PM's plan of record. Rewritten 2026-12-16. The previous arc, the
-> race list (2026-11-25), is complete: #85 and #86 shipped. It is in git
-> history.
+> The PM's plan of record. Rewritten 2026-12-16; amended 2026-12-30 to add
+> the race-eve email ahead of the digest. The previous arc, the race list
+> (2026-11-25), is complete: #85 and #86 shipped. It is in git history.
 
 ## Why this arc
 
 Paulo chose it at triage on 2026-12-16, over sign-in without a Google
 account and GPX courses. Its input is his idea of 2026-12-15: a crew admin
 asked to hear what the other members are doing, and Paulo called it
-"crucial". It replaces his "not now" of 2026-11-16.
+"crucial". It replaces his "not now" of 2026-11-16. His idea of
+2026-12-30 adds a second email, ahead of the digest.
 
-The outcome, when the arc is done: once a week, a crew member gets one
-email listing the races their crew-mates newly marked Going, across all
-their crews. No email goes out in a week with nothing to report. Every
-email can be turned off in one click.
+The outcome, when the arc is done:
 
-Decided by Paulo, 2026-12-16: a **transactional email service** sends it
-(not a Workspace mailbox), and it is **on by default** with an unsubscribe
-link and a switch in Settings.
+- **Race eve.** The day before a race starts, every runner marked Going
+  on it gets a short good-luck email naming the race. Paulo sees
+  tomorrow's races first and can stop any one of them; whatever he does
+  not stop goes out on its own.
+- **The weekly digest.** Once a week, a crew member gets one email listing
+  the races their crew-mates newly marked Going, across all their crews.
+  No email goes out in a week with nothing to report.
+- Every email can be turned off in one click.
+
+Decided 2026-12-16: a **transactional email service** sends it (not a
+Workspace mailbox), and it is **on by default** with an unsubscribe link
+and a switch in Settings. Decided 2026-12-30: the race-eve email comes
+before the digest; Paulo can cancel it **per race**; and **one switch
+stops every email** from us.
 
 ## Order
 
@@ -26,24 +35,43 @@ One at a time, in this order. Each step ships on its own.
 
 | # | Step | Why here |
 |---|---|---|
-| 1 | **The sender.** Pick a transactional service (two compared, Paulo approves), one function that sends a rendered template to one address, and a test email to Paulo. The DNS records (SPF, DKIM) go to infra. | The app sends no email today. Everything after needs this, and so would a magic-link sign-in. |
-| 2 | **The off switch and the privacy page.** One column on `web.users` (migration; applying it waits for Paulo's yes), a Settings switch, an unsubscribe link that works signed out, and the privacy page naming the new use of the address. | No email goes to a real user before a person can stop it and the privacy page says why they got it. |
-| 3 | **The digest, dry run.** A script that builds each member's email for the past 7 days and prints who would get what. It sends nothing. | The content and the empty-week skip get checked against real data before anything is sent. |
-| 4 | **The weekly send.** A schedule (Cloud Scheduler, from infra) runs step 3 for real. The first live send waits for Paulo's yes. | It is the only step that writes to inboxes, so it comes last. |
+| 1 | **The sender.** Done: #125, 1.9.105 (Brevo). | Everything after needs it. |
+| 2 | **The off switch and the privacy page.** One column on `web.users` (migration; applying it waits for Paulo's yes), a Settings switch, an unsubscribe link that works signed out, and the privacy page naming the new use of the address. Settles Brevo's own unsubscribe, its tracking and its data region (ARCHITECTURE § Email). | No email goes to a real user before a person can stop it and the privacy page says why they got it. |
+| 3 | **Race eve, dry run.** A script that, for a given date, lists the races starting the next day and, for each, the runners marked Going who would get the email, and renders one. It sends nothing. | The selection (Going only, confirmed date, switch off) gets checked against real data before anything is sent. |
+| 4 | **Race eve, Paulo's notice.** A daily scheduled run (Cloud Scheduler, from infra) emails Paulo only: tomorrow's races, how many runners each would reach, and a link per race that cancels it. The cancellation is kept in `web.*` (migration). Still nothing to runners. | The schedule and the cancel get proven on Paulo's inbox, where a mistake costs nothing. |
+| 5 | **Race eve, the send.** The same run, later that day, sends to the runners of every race not cancelled. The first live send waits for Paulo's yes. | The first step that writes to runners' inboxes. |
+| 6 | **The digest, dry run.** A script that builds each member's email for the past 7 days and prints who would get what. It sends nothing. | Content and the empty-week skip checked against real data first. |
+| 7 | **The weekly send.** A weekly schedule runs step 6 for real. The first live send waits for Paulo's yes. | Reuses step 5's scheduled path. |
 
-Tickets are filed one step ahead. Steps 1 and 4 each carry an Inbox infra
-item.
+Tickets are filed one step ahead. Steps 4 and 7 each carry an Inbox
+infra item.
+
+## Race eve: the rules
+
+- **Going only**, on the edition that starts tomorrow. Interested gets
+  nothing. A race whose date is TBC gets nothing.
+- **Read when it sends.** A mark added or removed before the send counts;
+  one added after it misses the email.
+- **No notice, no send.** If Paulo's notice did not go out, that day's
+  races are not sent: he never had the chance to cancel.
+- **One email per runner per race.** It names the runner (first name,
+  else a greeting with no name) and the race, and nobody else, so the
+  crew visibility rule does not come into it.
+- **The text is Paulo's**, 2026-12-30: "hey <name>, just passing by to
+  wish you good legs in the event <race> coming up. Best wishes from us
+  at indie runners." Wording is a copy change, not a new decision.
 
 ## What this arc excludes
 
-- **Switches from Interested to Going.** `web.attendance` keeps only
-  `created_at` and changes `status` in place, so "this week" can read
-  new Going rows only. Catching switches needs another migration. It is
-  a later step, if the dry run shows it matters.
+- **Switches from Interested to Going** in the digest. `web.attendance`
+  keeps only `created_at` and changes `status` in place, so "this week"
+  can read new Going rows only. A later step, if the dry run shows it
+  matters.
 - **Interested marks, removals, and an email on every Going.** That last
   one was one user's ask in the 2026-11-16 feedback.
-- **An off switch per crew.** One switch covers all crew mail.
-- **Any rhythm but weekly**, and a send day a user can choose.
+- **Separate switches**, per crew or per kind of email. One switch.
+- **Any rhythm but weekly** for the digest, a send day a user can choose,
+  and an after-race email.
 - **Sign-in without Google.** It can reuse step 1's sender later, as its
   own arc.
 - **GPX courses, a shareable season page, a race map, a featured-races
@@ -51,13 +79,13 @@ item.
 
 ## Standing rules this arc keeps
 
-- **A crew sees its members' attendance** (Crews v1 rule 2), so the email
+- **A crew sees its members' attendance** (Crews v1 rule 2), so the digest
   names crew-mates by the same rule as the crew hub. It never names
   someone to a reader outside that crew.
 - **Nothing is sent to a real user, and nothing is written to the
   database, before Paulo says yes.** A test send goes to Paulo only.
-- **One connection budget, two repos.** The digest is one batch read a
-  week, not a query per member.
+- **One connection budget, two repos.** Each scheduled run is one batch
+  read, not a query per runner.
 - **`deploy: batched`** unless Paulo says otherwise on a ticket.
 - **No test suite.** Each step is verified by running it. Emails are
   read in a real inbox, on a phone and on a desktop.
