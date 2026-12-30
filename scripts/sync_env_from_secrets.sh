@@ -31,6 +31,7 @@ old() { [[ -f "$ENV_FILE" ]] && grep -m1 "^$1=" "$ENV_FILE" | cut -d= -f2- || tr
 DATABASE_URL="$(fetch indie-runners-web-database-url)"
 GOOGLE_CLIENT_ID="$(fetch indie-runners-web-google-client-id)"
 GOOGLE_CLIENT_SECRET="$(fetch indie-runners-web-google-client-secret)"
+BREVO_API_KEY="$(fetch indie-runners-web-brevo-api-key)"
 # No Strava keys: app/config.py does not declare them, and Settings refuses undeclared keys.
 
 # Never production's key. A re-run keeps the key of a .env this script wrote,
@@ -52,6 +53,7 @@ CONTENT="$HEADER — do not edit by hand.
 DATABASE_URL=$DATABASE_URL
 GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID
 GOOGLE_CLIENT_SECRET=$GOOGLE_CLIENT_SECRET
+BREVO_API_KEY=$BREVO_API_KEY
 
 # --- made on this machine (kept on re-run) ---
 SECRET_KEY=$SECRET_KEY
