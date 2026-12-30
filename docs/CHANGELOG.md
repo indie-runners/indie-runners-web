@@ -14,10 +14,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   Nothing on the site sends email yet, and each sender must check `email_enabled` itself.
 - **Feared: a second opt-out list at Brevo**, because it added its own `List-Unsubscribe` and its
   docs suggest only Enterprise plans can remove it. **Found:** ours, sent through the API, replaces
-  it. Observed in the raw headers of a test email to the operator (2026-12-30).
-- **Wrong belief: tracking can be turned off from the API.** The same email carried the documented
-  consent field and three headers suggested on Brevo's forum; its links were still rewritten and
-  the pixel was still there. The privacy page says so. ARCHITECTURE § Email has the detail.
+  it. Observed in the raw headers of three test emails to the operator (2026-12-30).
+- **Wrong belief: tracking can be turned off from the API.** The documented consent field and three
+  headers from Brevo's forum changed nothing. **Found:** Brevo rewrites only `<a href>`, so the
+  templates write addresses out and clicks are not tracked. The open pixel cannot be removed on this
+  plan; Brevo's anonymous setting is on (decided 2026-12-30: stay with Brevo). ARCHITECTURE § Email.
 - **Privacy page:** what we send, the two ways to turn it off, Brevo as a processor, and where it
   holds data (France and Belgium, from its data processing agreement).
 - **Migration 017** (`web.users.email_enabled`) was applied 2026-12-30, before this code. It must
@@ -28,7 +29,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Verified, headless browser on the real database**, operator's accounts only (minted cookies),
   at 375px and 1280px: the switch survives a reload; opening the link changes nothing; its button
   works signed out and signed in as someone else.
-- **Not checked:** a real mail app's one-click against production, and Brevo's block list.
+- **Verified, real send through `send_email`:** only our unsubscribe header, both addresses direct, no
+  redirect; DKIM and DMARC pass.
+- **Not checked:** whether mail apps other than Gmail make the written-out address tappable, a real mail app's one-click against production, and Brevo's block list.
 
 ## [1.9.105] — 2026-12-30
 

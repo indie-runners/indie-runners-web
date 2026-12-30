@@ -1,8 +1,9 @@
+{# Write addresses out, never as <a href>: Brevo sends every href through its click tracker (#130). #}
 <!DOCTYPE html>
 <html lang="en">
 <body>
   {% block body %}{% endblock %}
-  <p><small>You get this email because you have an account on Indie Runners.
-  <a href="{{ unsubscribe_url }}">Turn off all emails</a></small></p>
+  <p><small>You get this email because you have an account on Indie Runners.<br>
+  Turn off all emails: {{ unsubscribe_url }}</small></p>
 </body>
 </html>
