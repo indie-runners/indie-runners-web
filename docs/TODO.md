@@ -1,13 +1,18 @@
-# TODO: #117 — local work uses the database socket, and .env is rebuilt from Secret Manager
+# TODO: #125 — the app can send one email: a transactional sender and one test send
 
 > The developer's per-ticket checklist, overwritten by the next ticket.
 
-_2026-12-19_
+_2026-12-30_
 
-- [x] `scripts/sync_env_from_secrets.sh`: DATABASE_URL and Google ID/secret from secrets; redirect URI and DEBUG=true as config; SECRET_KEY made locally; `--print`; `.env.bak`; no Strava
-- [x] Re-run keeps the local SECRET_KEY only from a generated `.env` (a hand-copied key may be production's); UNSPLASH_ACCESS_KEY kept; any other dropped key warned by name
-- [x] `dev.sh`: no TCP proxy; no socket → message naming the start command, before uvicorn; never stops a proxy
-- [x] `db_proxy.sh`: socket form, binary to repo root from any cwd, refuses beside a running `/cloudsql` proxy (v1 takes the socket, #120)
-- [x] `.env.example`, ARCHITECTURE § Local development, FILE_TREE, CHANGELOG; #120's `/cloudsql` sentences true as written
-- Measured: `--print` vs the file; service up, nothing on 5432: `/` anon, minted cookie, and a real Google sign-in (2026-12-26, SSH tunnel); count with no app. dev.sh with no socket: tested on a copy, accepted 2026-12-26 instead of stopping the shared service.
-- Not done here: rewriting the main checkout's `.env`, left to after the merge (`sync_env_from_secrets.sh --print` first).
+- [x] Compare two transactional services in a comment on #125: price at our volume, EU data location, SPF/DKIM, Python API
+- [x] Brevo approved, account opened, domain authenticated (2026-12-30)
+- [x] `app/services/`: one function, template name + context + one address → render Jinja → send; raises on failure, no retry
+- [x] API key from an env var (`app/config.py`); app starts without it, only a send fails; `.env.example`, `sync_env_from_secrets.sh`
+- [x] DNS records listed in the PR body. Disproved: that infra applies them; the zone is at WordPress.com and all four were added there 2026-12-30
+- [x] Two test emails, operator only: the first was forwarded and hid Brevo's SPF; the direct one shows both in Gmail's security details
+- [x] ARCHITECTURE (service and why), CHANGELOG with version bump, FILE_TREE for new files
+- Measured: app boots and `/` renders, anon and minted cookie, with the key unset
+- Settled: plain HTTPS through `httpx`, already locked
+- Settled: SPF passes for Brevo's bounce domain, no record of ours needed
+- Found: Gmail shows an Unsubscribe button we did not add (Working board, for step 2)
+- After the merge: re-run `sync_env_from_secrets.sh` in the main checkout. Not before: `Settings` on `master` refuses the undeclared key
