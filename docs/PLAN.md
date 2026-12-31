@@ -29,6 +29,8 @@ and a switch in Settings. Decided 2026-12-30: the race-eve email comes
 before the digest; Paulo can cancel it **per race**; **one switch stops
 every email** from us; the notice goes at 08:00 and the send at 17:00
 Central European time; the operator's Airflow runs the schedules.
+Decided 2026-12-31: the notice is a section of Paulo's own morning
+newsletter, so it comes earlier than 08:00.
 
 ## Order
 
@@ -39,7 +41,7 @@ One at a time, in this order. Each step ships on its own.
 | 1 | **The sender.** Done: #125, 1.9.105 (Brevo). | Everything after needs it. |
 | 2 | **The off switch and the privacy page.** One column on `web.users` (migration; applying it waits for Paulo's yes), a Settings switch, an unsubscribe link that works signed out, and the privacy page naming the new use of the address. Settles Brevo's own unsubscribe, its tracking and its data region (ARCHITECTURE § Email). | No email goes to a real user before a person can stop it and the privacy page says why they got it. |
 | 3 | **Race eve, dry run.** A script that, for a given date, lists the races starting the next day and, for each, the runners marked Going who would get the email, and renders one. It sends nothing. Done: #137; the first send was by hand, once, for 31 December (#139). | The selection (Going only, confirmed date, switch off) gets checked against real data before anything is sent. |
-| 4 | **Race eve, Paulo's notice.** A daily run at 08:00 (the operator's Airflow) emails Paulo only: tomorrow's races, how many runners each would reach, and a link per race that cancels it. The cancellation is kept in `web.*` (migration). Still nothing to runners. #141. | The schedule and the cancel get proven on Paulo's inbox, where a mistake costs nothing. |
+| 4 | **Race eve, Paulo's notice.** A section of his morning newsletter (the operator's Airflow): tomorrow's races, how many runners each would reach, and a link per race that cancels it. It is recorded only once the newsletter carrying it was sent. The cancellation is kept in `web.*` (migration). Still nothing to runners. #141. | The schedule and the cancel get proven on Paulo's inbox, where a mistake costs nothing. |
 | 5 | **Race eve, the send.** A second daily run at 17:00 sends to the runners of every race not cancelled. Safe to repeat: it records each runner it emails. The first live send waits for Paulo's yes. #142; the two Airflow tasks, #143. | The first step that writes to runners' inboxes. |
 | 6 | **The digest, dry run.** A script that builds each member's email for the past 7 days and prints who would get what. It sends nothing. | Content and the empty-week skip checked against real data first. |
 | 7 | **The weekly send.** A weekly schedule runs step 6 for real. The first live send waits for Paulo's yes. | Reuses step 5's scheduled path. |
@@ -57,8 +59,9 @@ is reported by Airflow's own alerts, not by a daily email to Paulo.
   nothing. A race whose date is TBC gets nothing.
 - **The race's own date, Central European time.** Tomorrow's races are
   those whose start date is tomorrow as the site shows it. Paulo has the
-  working day (08:00 to 17:00) to cancel; after 17:00 a cancel is
-  refused, and the notice goes only on a day with someone to reach. Runners get it the evening
+  working day (from his morning newsletter to 17:00) to cancel; after
+  17:00 a cancel is refused. A day with nobody to reach gets one line in
+  the newsletter, so a quiet day reads apart from a failure. Runners get it the evening
   before, while they pack.
 - **Read when it sends.** A mark added or removed before the send counts;
   one added after it misses the email.
