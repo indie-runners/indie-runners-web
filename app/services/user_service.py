@@ -1,4 +1,5 @@
 import logging
+import re
 from datetime import datetime, timezone
 
 from sqlalchemy import delete, func, select
@@ -20,6 +21,11 @@ def short_display_name(userinfo: dict) -> str | None:
     if not tokens:
         return None
     return tokens[0] if len(tokens) == 1 else f"{tokens[0]} {tokens[-1][0]}."
+
+
+def first_name(display_name: str | None) -> str | None:
+    """'Ana María' from 'Ana María G.': short_display_name's trailing initial taken off."""
+    return re.sub(r"\s+\S\.$", "", (display_name or "").strip()) or None
 
 
 # Query parameter -> users.signup_<key> (#53). google_login adds source 'invite' and crew_id.
@@ -158,4 +164,8 @@ if __name__ == "__main__":
     assert short_display_name({"name": "Paulo Morales Castillo"}) == "Paulo C."
     assert short_display_name({"name": "Paulo"}) == "Paulo"
     assert short_display_name({"name": "  ", "given_name": ""}) is None
+    assert first_name("Paulo M.") == "Paulo"
+    assert first_name("Ana María G.") == "Ana María"
+    assert first_name("Paulo") == "Paulo"
+    assert first_name(" ") is None and first_name(None) is None
     print("ok")

@@ -35,7 +35,7 @@ indie-runners-web/
 │   │   ├── attendance_service.py  # AttendanceService: mark_attendance, clear_attendance, get_attendance_for_user, get_attendance_summary; keyed by occurrence_id; visibility filter takes viewer_user_id + viewer_crews
 │   │   ├── auth_service.py   # GoogleAuthService: build_authorize_url, exchange_code_for_token, get_userinfo
 │   │   ├── crew_service.py   # CrewService: crew CRUD, hub agenda (list_agenda), membership, shares_crew_with, get_viewer_crew_ids, get_attendee_crew_ids, invite lifecycle (active/rotate/find/add_member), remove_member hand-over (shared with delete_account)
-│   │   ├── email_service.py  # send_email: one template from templates/email/ to one address through Brevo; raises, never retries (#125); the signed unsubscribe link (#130)
+│   │   ├── email_service.py  # render_email: one template from templates/email/, checked (#137); send_email: to one address through Brevo; raises, never retries (#125); the signed unsubscribe link (#130)
 │   │   ├── event_image_service.py # EventImageService: get_or_create_for_events; lazy-on-read stock assignment, terrain-matched random pick; _heal_defaulted_terrain repairs rows that locked in 'mixed' from a NULL source terrain (one-shot, skips dedicated, commits on its own Session)
 │   │   ├── profile_service.py     # ProfileService: get_profile — builds going_upcoming, going_past, interested shelves (counts for the stat boxes) plus the two TimelineRow(row, flag) lists the page renders: upcoming_timeline (going+interested interleaved by date) and past_timeline (most recent first); visibility gate takes viewer_crews (crews_only iff shared crew)
 │   │   ├── race_service.py   # RaceService: list_races, country_list, assign_gradient; display helpers format_date_range, format_tbc_expected, parse_race_formats/format_label/race_format_labels (race_format is a JSON array string), truncate_for_meta; RACE_FORMAT_CHOICES drives both the filter whitelist and the checkbox UI
@@ -64,6 +64,7 @@ indie-runners-web/
 │       ├── unsubscribe.html       # /unsubscribe/<token>: ask, done or bad link; no GoatCounter (#130)
 │       ├── email/                 # Email bodies, rendered by email_service, not by a route; each sets its subject
 │       │   ├── base.html          # The layout every email extends: body block and the unsubscribe footer (#130)
+│       │   ├── race_eve.html      # The good-luck email the day before a race (#137); sent by hand with race_eve_dry_run.py --send
 │       │   └── test.html          # The hand-sent test email
 │       └── partials/
 │           ├── avatar_strip.html  # Shared macro: renders visible avatars, then stock silhouettes for hidden attendees, then +N overflow
@@ -111,6 +112,7 @@ indie-runners-web/
 │   ├── generate_stock_manifest.py   # Parses docs/stock_credits.md into app/imaging/stock_manifest.json; aborts on mismatch with inputs/stock/
 │   ├── generate_dedicated_manifest.py # Parses docs/dedicated_credits.md into app/imaging/dedicated_manifest.json; aborts on mismatch with inputs/dedicated/
 │   ├── growth_numbers.py            # Read-only: prints the crew-growth numbers (#51) to stdout; operator id by --operator-id or GROWTH_OPERATOR_ID; output goes to evidence, never a tracked file
+│   ├── race_eve_dry_run.py          # Prints who the race-eve email would reach for --date, and one rendered email (#137); --send emails them, today only (#139). No database write; output goes to evidence, never a tracked file
 │   ├── photo_candidates.py          # Read-only: ranked shortlist of stock-tile events worth a dedicated photo (engagement, then stock collisions; `--recent` for newest on the site first); reads tile locations from RaceService so they match the rendered tile; flags events with no location
 │   ├── unsplash_fetch.py            # Interactive: searches Unsplash for an event's tile location, contact sheet in the browser, on pick triggers download_location, downloads the original, appends the credit entry, regenerates the manifest and publishes; --no-publish for batching, --query for trail events
 │   ├── unsplash_round.sh            # One round from a `<slug> [query]` file: fetch each (--no-publish), manifest, publish, restart (asks y; redeploys the serving digest), backfill (sets the credits). DB session for the whole run

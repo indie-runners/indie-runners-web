@@ -3,7 +3,7 @@
 <html lang="en">
 <body>
   {% block body %}{% endblock %}
-  <p><small>You get this email because you have an account on Indie Runners.<br>
+  <p><small>{% block reason %}You get this email because you have an account on Indie Runners.{% endblock %}<br>
   Turn off all emails: {{ unsubscribe_url }}</small></p>
 </body>
 </html>
