@@ -87,7 +87,6 @@ On Paulo's go-ahead:
 git pull --ff-only          # master moves only on GitHub now
 git worktree add ../irw-<N> -b fix/<slug-of-the-defect>
 cd ../irw-<N> && ln -s ../indie-runners-web/.env .env
-ln -s ../indie-runners-web/cloud-sql-proxy cloud-sql-proxy
 ```
 
 Rewrite `docs/TODO.md` for this ticket, keeping its header with the date and ticket id updated — steps, what you must measure, what you are unsure of, and later
